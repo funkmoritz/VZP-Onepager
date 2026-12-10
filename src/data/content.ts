@@ -421,9 +421,6 @@ export const EVENTS = {
     ],
     registerLabel: 'Anmelden',
   },
-  moreLabel: 'Weitere Termine',
-  /** Derzeit kuendigt die VZP nur das Webinar oben an. */
-  more: [] as { id: string; overline: string; title: string; titleSuffix: string; text: string }[],
 };
 
 /* ------------------------------------------------------------------------ */

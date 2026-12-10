@@ -1,186 +1,191 @@
 /*
  * Textstile des VZP Design Systems (Figma-Seite "Typografie") als Klassen.
  *
- * Die semantische Typo-Skala fehlt in vzp-tokens.json (siehe README,
- * "Bekannte Luecke"). Sie steht deshalb hier - gebaut ausschliesslich aus
- * Primitives der JSON, die Groessen je Breakpoint wie in Figma notiert
- * (Mobile / ab 48em / ab 64em).
+ * Groessen und Zeilenhoehen kommen aus den --vzp-typography-*-Tokens in
+ * vzp-tokens.json. Die Tokens tragen die Werte des Figma-Modes "Mobile";
+ * tokens.css ueberschreibt sie ab 48em (Tablet) und 64em (Desktop) - die
+ * Klassen hier brauchen deshalb keine eigenen Media Queries.
+ *
+ * Serif-Headlines (Display, H1-H3, Card Serif) haengen am Schnitt
+ * --vzp-typography-weight-heading (SemiBold). EB Garamond nie unter 20 px.
  *
  * In @layer components: Tailwind-Utilities im Markup duerfen einzelne Werte
  * weiterhin uebersteuern.
- *
- * Breakpoints (Media Queries koennen keine var() lesen):
- *   48em = --vzp-breakpoint-tablet, 64em = --vzp-breakpoint-sm-desktop
  */
 
 @layer components {
-  /* 01 Display - nur Hero. 40 / 48 / 64 px, LH 1.05, LS -0.02em */
+  /* 01 Display - nur Hero. 40 / 48 / 64 px, LS -0.02em */
   .vzp-display {
     font-family: var(--vzp-typography-heading-family);
-    font-size: 2.5rem;
-    font-weight: var(--vzp-font-weight-regular);
-    line-height: var(--vzp-line-height-100);
+    font-size: var(--vzp-typography-display-size);
+    font-weight: var(--vzp-typography-weight-heading);
+    line-height: var(--vzp-typography-display-line-height);
     letter-spacing: var(--vzp-letter-spacing-tight);
-    color: var(--vzp-color-text-brand);
+    color: var(--vzp-heading-color);
     text-wrap: balance;
   }
 
-  /* Sektionstitel (h2). Im Screendesign auf Heading/H1-Groesse gesetzt:
-     32 / 40 / 48 px, LH 1.12, LS -0.015em. */
+  /* 02 Heading/H1 - Sektionstitel (im Code h2, das h1 steht im Hero).
+     34 / 40 / 48 px, LS -0.015em */
   .vzp-section-title {
     font-family: var(--vzp-typography-heading-family);
-    font-size: 2rem;
-    font-weight: var(--vzp-font-weight-regular);
-    line-height: var(--vzp-line-height-200);
+    font-size: var(--vzp-typography-h1-size);
+    font-weight: var(--vzp-typography-weight-heading);
+    line-height: var(--vzp-typography-h1-line-height);
     letter-spacing: var(--vzp-letter-spacing-snug);
-    color: var(--vzp-color-text-brand);
+    color: var(--vzp-heading-color);
   }
 
-  /* 03 Heading/H2 als Serif-Untertitel: 24 / 28 / 36 px, LH 1.18 */
-  .vzp-h3-serif {
+  /* 03 Heading/H2 - Untersektion ("Leistungs- und Loesungsportfolio").
+     28 / 28 / 36 px, LS -0.01em */
+  .vzp-h2-serif {
     font-family: var(--vzp-typography-heading-family);
-    font-size: var(--vzp-font-size-700);
-    font-weight: var(--vzp-font-weight-regular);
-    line-height: 1.18;
+    font-size: var(--vzp-typography-h2-size);
+    font-weight: var(--vzp-typography-weight-heading);
+    line-height: var(--vzp-typography-h2-line-height);
     letter-spacing: -0.01em;
     color: var(--vzp-color-text-brand);
     text-wrap: balance;
   }
 
-  /* 04 Heading/H3 Serif: 22 / 24 / 28 px, LH 1.25 (Kartentitel Serif)
-     Als einziger Serif-Titel startet dieser mobil unter 24 px und zaehlt damit
-     nicht als "grosser Text" (WCAG 1.4.3) - statt 3:1 gelten 4,5:1. Blue 500
-     erreicht auf Weiss nur 4,48:1 und auf dem hellblauen Band 3,85:1, deshalb hier
-     Blue 600 (6,00:1 bzw. 5,15:1) statt --vzp-color-text-brand. Alle groesseren
-     Serif-Stile bleiben bei Blue 500. */
+  /* 04 Heading/H3 - Karten-Highlight, Webinar-Titel, Positionierung.
+     24 / 24 / 28 px. Ab 24 px zaehlt der SemiBold-Serif als "grosser Text"
+     (WCAG 1.4.3, 3:1) - Blue 500 erreicht auf Weiss 4,48:1. */
+  .vzp-h3-serif {
+    font-family: var(--vzp-typography-heading-family);
+    font-size: var(--vzp-typography-h3-size);
+    font-weight: var(--vzp-typography-weight-heading);
+    line-height: var(--vzp-typography-h3-line-height);
+    letter-spacing: -0.005em;
+    color: var(--vzp-heading-color);
+  }
+
+  /* 04 Heading/Card Serif - Publikationskarten. 24 px, Dunkelgrau. */
   .vzp-card-title-serif {
     font-family: var(--vzp-typography-heading-family);
-    font-size: var(--vzp-font-size-600);
-    font-weight: var(--vzp-font-weight-regular);
-    line-height: var(--vzp-line-height-300);
-    color: var(--vzp-color-action-primary);
+    font-size: var(--vzp-typography-card-title-size);
+    font-weight: var(--vzp-typography-weight-heading);
+    line-height: var(--vzp-typography-card-title-line-height);
+    letter-spacing: -0.005em;
+    color: var(--vzp-card-title-color);
   }
 
-  /* 05 Heading/H4: 20 / 22 px, Roboto SemiBold, LH 1.30 */
+  /* 05 Heading/H4: 20 / 22 px, Roboto SemiBold */
   .vzp-h4 {
     font-family: var(--vzp-typography-ui-family);
-    font-size: 1.25rem;
+    font-size: var(--vzp-typography-h4-size);
     font-weight: var(--vzp-font-weight-semibold);
-    line-height: 1.3;
+    line-height: var(--vzp-typography-h4-line-height);
     color: var(--vzp-color-text-primary);
   }
 
-  /* 06 Heading/H5: 17 / 18 px, SemiBold, LH 1.40 */
+  /* 06 Heading/H5: 17 / 18 px, SemiBold */
   .vzp-h5 {
     font-family: var(--vzp-typography-ui-family);
-    font-size: var(--vzp-font-size-450);
+    font-size: var(--vzp-typography-h5-size);
     font-weight: var(--vzp-font-weight-semibold);
-    line-height: var(--vzp-line-height-400);
+    line-height: var(--vzp-typography-h5-line-height);
+    letter-spacing: 0.005em;
     color: var(--vzp-color-text-primary);
   }
 
-  /* 08 Lead: 18 / 20 px, Regular, LH 1.55 */
+  /* 08 Lead: 18 / 22 px */
   .vzp-lead {
-    font-size: var(--vzp-font-size-500);
-    line-height: var(--vzp-line-height-500);
+    font-size: var(--vzp-typography-lead-size);
+    line-height: var(--vzp-typography-lead-line-height);
     color: var(--vzp-color-text-primary);
   }
 
-  /* 09 Body/Large: 17 / 18 px, LH 1.65 */
+  /* 09 Body/Large: 17 / 18 px */
   .vzp-body-lg {
-    font-size: var(--vzp-font-size-450);
-    line-height: var(--vzp-line-height-700);
+    font-size: var(--vzp-typography-body-lg-size);
+    line-height: var(--vzp-typography-body-lg-line-height);
   }
 
-  /* 11 Body/Small: 14 px, LH 1.55 */
+  /* 10 Body/Compact: 15 px - Sekundaertext in Karten, Teasern, Kennzahlen */
+  .vzp-body-compact {
+    font-size: var(--vzp-typography-body-compact-size);
+    line-height: var(--vzp-typography-body-compact-line-height);
+  }
+
+  /* 11 Body/Small: 14 px */
   .vzp-body-sm {
-    font-size: var(--vzp-font-size-200);
-    line-height: var(--vzp-line-height-500);
+    font-size: var(--vzp-typography-body-sm-size);
+    line-height: var(--vzp-typography-body-sm-line-height);
   }
 
-  /* 18 Overline (Kicker): 12 px, Bold, LS 0.12em, Versalien.
-     Kicker-Text in Accent 800 (#005253, 8,7:1 auf Papierweiss, 7,7:1 auf dem
-     hellblauen Band) wie im Figma-Entwurf - Accent 500 waere als Textfarbe zu
-     schwach (2,9:1). */
+  /* 17 Caption: 13 px */
+  .vzp-caption {
+    font-size: var(--vzp-typography-caption-size);
+    line-height: var(--vzp-typography-caption-line-height);
+    letter-spacing: 0.01em;
+  }
+
+  /* 21 Label/Large: 17 px Medium (Listeneintraege) */
+  .vzp-label-lg {
+    font-size: var(--vzp-typography-label-lg-size);
+    font-weight: var(--vzp-font-weight-medium);
+    line-height: var(--vzp-typography-label-lg-line-height);
+  }
+
+  /* 21 Label/Large Strong: Namen, Daten, Firmen */
+  .vzp-label-lg-strong {
+    font-size: var(--vzp-typography-label-lg-size);
+    font-weight: var(--vzp-font-weight-semibold);
+    line-height: var(--vzp-typography-label-lg-line-height);
+  }
+
+  /* 19 Quote: 20 / 24 px, EB Garamond Medium Italic */
+  .vzp-quote {
+    font-family: var(--vzp-typography-heading-family);
+    font-size: var(--vzp-typography-quote-size);
+    font-style: italic;
+    font-weight: var(--vzp-font-weight-medium);
+    line-height: var(--vzp-typography-quote-line-height);
+  }
+
+  /* 18 Overline (Kicker): 12 px, Bold, LS 0.12em, Versalien, Accent 800
+     (8,7:1 auf Papierweiss, 7,7:1 auf dem hellblauen Band). */
   .vzp-overline {
     font-family: var(--vzp-typography-ui-family);
-    font-size: var(--vzp-font-size-100);
+    font-size: var(--vzp-typography-overline-size);
     font-weight: var(--vzp-font-weight-bold);
-    line-height: var(--vzp-line-height-300);
+    line-height: var(--vzp-typography-overline-line-height);
     letter-spacing: var(--vzp-letter-spacing-overline);
     text-transform: uppercase;
-    color: var(--vzp-color-accent-800);
+    color: var(--vzp-color-text-accent);
   }
 
-  /* Neutrale Variante (Metadaten-Kicker wie "Ihre Mehrwerte"). */
+  /* Neutrale Variante (Listennummern, mobile Zwischentitel). */
   .vzp-overline--muted {
     color: var(--vzp-color-text-secondary);
   }
 
-  /* Textlink im Fliesstext: Zustand nie nur ueber Farbe (Unterstreichung). */
+  /* Link: Unterstreichung 1,5 px mit 0,15 em Abstand ist immer sichtbar,
+     Hover Dunkelgrau mit 2 px, Visited Blue 700. */
   .vzp-link {
     color: var(--vzp-color-link-default);
+    font-weight: var(--vzp-font-weight-regular);
     text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+    text-decoration-thickness: var(--vzp-border-width-150);
+    text-underline-offset: 0.15em;
     transition: color var(--vzp-motion-state-change) var(--vzp-easing-standard);
+  }
+
+  .vzp-link:visited {
+    color: var(--vzp-color-action-primary-hover);
   }
 
   .vzp-link:hover {
     color: var(--vzp-color-link-hover);
-    text-decoration-thickness: 2px;
+    text-decoration-thickness: var(--vzp-border-width-200);
   }
 
-  @media (min-width: 48em) {
-    .vzp-display {
-      font-size: var(--vzp-font-size-1000);
-    }
-
-    .vzp-section-title {
-      font-size: 2.5rem;
-    }
-
-    .vzp-h3-serif {
-      font-size: var(--vzp-font-size-800);
-    }
-
-    .vzp-card-title-serif {
-      font-size: var(--vzp-font-size-700);
-    }
-
-    .vzp-h4 {
-      font-size: var(--vzp-font-size-600);
-    }
-
-    .vzp-h5 {
-      font-size: var(--vzp-font-size-500);
-    }
-
-    .vzp-lead {
-      font-size: 1.25rem;
-    }
-
-    .vzp-body-lg {
-      font-size: var(--vzp-font-size-500);
-    }
-  }
-
-  @media (min-width: 64em) {
-    .vzp-display {
-      font-size: var(--vzp-font-size-1100);
-    }
-
-    .vzp-section-title {
-      font-size: var(--vzp-font-size-1000);
-    }
-
-    .vzp-h3-serif {
-      font-size: var(--vzp-font-size-900);
-    }
-
-    .vzp-card-title-serif {
-      font-size: var(--vzp-font-size-800);
-    }
+  /* Standalone-Link: traegt ein 16-px-Chevron hinter dem Label. */
+  .vzp-link--standalone {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vzp-space-2);
   }
 }
 

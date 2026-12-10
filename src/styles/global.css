@@ -39,7 +39,7 @@
     color: var(--vzp-color-text-primary);
     font-family: var(--vzp-typography-ui-family);
     font-size: var(--vzp-typography-body-md-size);
-    line-height: var(--vzp-typography-body-md-line);
+    line-height: var(--vzp-typography-body-md-line-height);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     /* Lange deutsche Komposita ("Risikomanagementloesungen") duerfen im

@@ -75,6 +75,11 @@ import ResponsiveText from '../ui/ResponsiveText.astro';
 </section>
 
 <style>
+  /*
+   * Figma "Hero" (Desktop 50/50, mobil gestapelt) und "Hero / Fakten".
+   * Schriftgroessen kommen aus den responsiven Typografie-Tokens; hier stehen
+   * nur Abstaende und Raster.
+   */
   .vzp-hero {
     background-color: var(--vzp-color-surface-default);
     /* Bezug fuer cqi: die Textspalte richtet sich an der Containerkante aus,
@@ -95,12 +100,13 @@ import ResponsiveText from '../ui/ResponsiveText.astro';
     align-items: flex-start;
   }
 
+  /* Overline -> Display 16, Kopf -> Lead 32, Lead -> Buttons 40 (Figma). */
   .vzp-hero__title {
     margin-block-start: var(--vzp-space-4);
   }
 
   .vzp-hero__lead {
-    margin-block-start: var(--vzp-space-6);
+    margin-block-start: var(--vzp-space-8);
     max-inline-size: 27em;
   }
 
@@ -115,7 +121,7 @@ import ResponsiveText from '../ui/ResponsiveText.astro';
   .vzp-hero__media {
     aspect-ratio: 5 / 4;
     overflow: hidden;
-    border: var(--vzp-border-width-100) solid var(--vzp-color-border-default);
+    border: var(--vzp-border-hairline) solid var(--vzp-color-border-default);
     background-color: var(--vzp-color-surface-subtle);
   }
 
@@ -132,32 +138,33 @@ import ResponsiveText from '../ui/ResponsiveText.astro';
 
   .vzp-hero__fact-list {
     display: grid;
-    gap: var(--vzp-space-5);
+    gap: var(--vzp-space-6);
     margin: 0;
     padding: var(--vzp-space-8) 0 0;
     list-style: none;
-    /* Mobil liegt die Trennlinie innerhalb des Containers (Entwurf 1b). */
-    border-block-start: var(--vzp-border-width-100) solid var(--vzp-color-border-default);
+    /* Mobil liegt die Trennlinie innerhalb des Containers. */
+    border-block-start: var(--vzp-border-hairline) solid var(--vzp-color-border-default);
   }
 
+  /* Fakt: Label Body/Large, Titel H5 SemiBold, Text Body/Compact. */
   .vzp-hero__fact-title {
-    font-size: var(--vzp-font-size-450);
+    font-size: var(--vzp-typography-h5-size);
     font-weight: var(--vzp-font-weight-semibold);
-    line-height: var(--vzp-line-height-400);
+    line-height: var(--vzp-typography-h5-line-height);
     color: var(--vzp-color-text-primary);
   }
 
-  /* "Unser Mehrwert:" steht als Zeile ueber dem Schlagwort. */
   .vzp-hero__fact-label {
     display: block;
+    font-size: var(--vzp-typography-body-lg-size);
     font-weight: var(--vzp-font-weight-regular);
-    color: var(--vzp-color-text-secondary);
+    line-height: var(--vzp-typography-body-lg-line-height);
   }
 
   .vzp-hero__fact-text {
     margin-block-start: var(--vzp-space-1);
-    font-size: var(--vzp-font-size-400);
-    line-height: var(--vzp-line-height-500);
+    font-size: var(--vzp-typography-body-compact-size);
+    line-height: var(--vzp-typography-body-compact-line-height);
     color: var(--vzp-color-text-secondary);
   }
 
@@ -178,15 +185,7 @@ import ResponsiveText from '../ui/ResponsiveText.astro';
 
     .vzp-hero__facts {
       padding-block: var(--vzp-space-12);
-      border-block-start: var(--vzp-border-width-100) solid var(--vzp-color-border-subtle);
-    }
-
-    .vzp-hero__fact-title {
-      font-size: var(--vzp-font-size-500);
-    }
-
-    .vzp-hero__fact-text {
-      font-size: var(--vzp-font-size-300);
+      border-block-start: var(--vzp-border-hairline) solid var(--vzp-color-border-subtle);
     }
   }
 
@@ -207,32 +206,24 @@ import ResponsiveText from '../ui/ResponsiveText.astro';
 
     .vzp-hero__content {
       justify-content: center;
-      padding-block: var(--vzp-space-16);
+      padding-block: var(--vzp-space-20);
       padding-inline: var(--edge) var(--vzp-space-16);
     }
 
     .vzp-hero__media {
       aspect-ratio: auto;
-      border-width: 0 0 0 var(--vzp-border-width-100);
+      border-width: 0 0 0 var(--vzp-border-hairline);
       border-color: var(--vzp-color-border-subtle);
     }
 
-    /* Ab 64em stehen alle vier Claims nebeneinander. */
+    /* Ab 64em stehen alle vier Claims nebeneinander, 32 px Abstand. */
     .vzp-hero__fact-list {
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: var(--vzp-spacing-grid-gutter);
     }
 
-    .vzp-hero__lead {
-      margin-block-start: var(--vzp-space-8);
-    }
-
     .vzp-hero__actions {
       margin-block-start: var(--vzp-space-10);
-    }
-
-    .vzp-hero__fact-title {
-      font-size: var(--vzp-font-size-500);
     }
   }
 </style>

@@ -27,16 +27,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <ol class="vzp-steps" role="list" aria-label="Unser Vorgehen in drei Schritten">
     {SERVICES.steps.map((step) => (
       <li class="vzp-step">
-        <Overline>{step.label}</Overline>
-        <h3 class="vzp-h5 vzp-step__title">{step.title}</h3>
-        <p class="vzp-step__text">
+        <Overline class="vzp-step__label">{step.label}</Overline>
+        <h3 class="vzp-h4">{step.title}</h3>
+        <p>
           <ResponsiveText text={step.text} />
         </p>
       </li>
     ))}
   </ol>
 
-  <h3 class="vzp-h3-serif vzp-services__portfolio-title">{SERVICES.portfolioTitle}</h3>
+  <h3 class="vzp-h2-serif vzp-services__portfolio-title">{SERVICES.portfolioTitle}</h3>
   <p class="vzp-body-lg vzp-services__portfolio-intro">{SERVICES.portfolioIntro}</p>
 
   <div class="vzp-portfolio">
@@ -45,10 +45,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
         class:list={['vzp-portfolio__group', `vzp-portfolio__group--${group.edge}`]}
         aria-labelledby={`portfolio-${group.id}`}
       >
-        <h4 id={`portfolio-${group.id}`} class="vzp-h4">
-          {group.title}
-        </h4>
-        <p class="vzp-portfolio__text vzp-desktop-only">{group.text}</p>
+        <div class="vzp-portfolio__head">
+          <h4 id={`portfolio-${group.id}`} class="vzp-h4">
+            {group.title}
+          </h4>
+          <p class="vzp-body-compact vzp-portfolio__text vzp-desktop-only">{group.text}</p>
+        </div>
         <ol
           class:list={[
             'vzp-portfolio__list',
@@ -58,10 +60,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
         >
           {group.items.map((item, index) => (
             <li class="vzp-portfolio__item">
-              <span class="vzp-portfolio__num" aria-hidden="true">
+              <span class="vzp-overline vzp-overline--muted vzp-portfolio__num" aria-hidden="true">
                 {pad(index + 1)}
               </span>
-              <span>{item}</span>
+              <span class="vzp-label-lg">{item}</span>
             </li>
           ))}
         </ol>
@@ -71,46 +73,44 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </Section>
 
 <style>
+  /*
+   * Figma "Leistungen": Kopf + zweispaltiges Intro, drei Schritt-Karten,
+   * darunter das Portfolio mit 3-px-Gruppenkante und nummerierten
+   * Listen-Zeilen (1-px-Fugen).
+   */
   .vzp-services__intro {
     display: grid;
     gap: var(--vzp-spacing-stack-paragraph);
     margin-block-start: var(--vzp-spacing-stack-heading-body-lg);
-    font-size: var(--vzp-font-size-450);
-    line-height: var(--vzp-line-height-700);
     color: var(--vzp-color-text-primary);
   }
 
-  /* Prozessband: drei Zellen, 1-px-Rasterfugen statt schwebender Karten. */
+  /* Schritt-Karten: weiss, Haarlinie, Radius 4, Padding 24, Abstand 12. */
   .vzp-steps {
     display: grid;
-    margin: var(--vzp-space-6) 0 0;
+    gap: var(--vzp-space-4);
+    margin: var(--vzp-space-10) 0 0;
     padding: 0;
     list-style: none;
-    background-color: var(--vzp-color-surface-default);
-    border: var(--vzp-border-width-100) solid var(--vzp-color-border-default);
   }
 
   .vzp-step {
-    padding: var(--vzp-space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--vzp-space-3);
+    padding: var(--vzp-card-padding);
+    border: var(--vzp-card-border-width) solid var(--vzp-card-border-color);
+    border-radius: var(--vzp-card-radius);
+    background-color: var(--vzp-card-background);
+    color: var(--vzp-color-text-primary);
   }
 
-  .vzp-step + .vzp-step {
-    border-block-start: var(--vzp-border-width-100) solid var(--vzp-color-border-default);
-  }
-
-  .vzp-step__title {
-    margin-block-start: var(--vzp-space-2);
-  }
-
-  .vzp-step__text {
-    margin-block-start: var(--vzp-space-1);
-    font-size: var(--vzp-font-size-400);
-    line-height: var(--vzp-line-height-500);
-    color: var(--vzp-color-text-secondary);
+  .vzp-step__label {
+    color: var(--vzp-color-action-accent);
   }
 
   .vzp-services__portfolio-title {
-    margin-block-start: var(--vzp-space-20);
+    margin-block-start: var(--vzp-space-16);
   }
 
   .vzp-services__portfolio-intro {
@@ -120,7 +120,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   .vzp-portfolio {
     display: grid;
-    gap: var(--vzp-space-8);
+    gap: var(--vzp-space-10);
     margin-block-start: var(--vzp-space-8);
   }
 
@@ -128,56 +128,58 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .vzp-portfolio__group {
     display: flex;
     flex-direction: column;
+    gap: var(--vzp-space-6);
     padding-block-start: var(--vzp-space-6);
-    border-block-start: var(--vzp-border-width-300) solid var(--vzp-color-border-brand);
+    border-block-start: var(--vzp-border-accent-top) solid var(--vzp-color-border-brand);
   }
 
   .vzp-portfolio__group--accent {
     border-block-start-color: var(--vzp-color-action-accent);
   }
 
+  .vzp-portfolio__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vzp-space-2);
+  }
+
   .vzp-portfolio__text {
-    margin-block-start: var(--vzp-space-2);
-    font-size: var(--vzp-font-size-300);
-    line-height: var(--vzp-line-height-500);
     color: var(--vzp-color-text-secondary);
   }
 
   .vzp-portfolio__list {
     display: grid;
-    margin: var(--vzp-space-4) 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
     background-color: var(--vzp-color-surface-default);
-    border: var(--vzp-border-width-100) solid var(--vzp-color-border-default);
+    border: var(--vzp-border-hairline) solid var(--vzp-color-border-default);
     /* Fugen per gap auf Rahmenfarbe: jede Zelle bekommt exakt 1 px Linie,
        auch bei ungleich hohen Zeilen. */
-    gap: var(--vzp-border-width-100);
+    gap: var(--vzp-border-hairline);
     background-image: linear-gradient(
       var(--vzp-color-border-default),
       var(--vzp-color-border-default)
     );
   }
 
+  /* Listen-Zeile/Nummeriert: min. 56 px, Padding 16/24, Abstand 16. */
   .vzp-portfolio__item {
     display: flex;
     gap: var(--vzp-space-4);
-    align-items: baseline;
+    align-items: flex-start;
+    min-block-size: 3.5rem;
     padding: var(--vzp-space-4);
     background-color: var(--vzp-color-surface-default);
-    font-size: var(--vzp-font-size-450);
-    font-weight: var(--vzp-font-weight-medium);
-    line-height: var(--vzp-line-height-400);
     color: var(--vzp-color-text-primary);
   }
 
   .vzp-portfolio__num {
     flex-shrink: 0;
-    min-inline-size: 1.25rem;
-    font-size: var(--vzp-font-size-100);
-    font-weight: var(--vzp-font-weight-medium);
+    min-inline-size: 1rem;
+    /* Optisch auf die erste Zeile des 17/24-Labels gesetzt. */
+    padding-block-start: 0.25rem;
     font-variant-numeric: tabular-nums;
-    color: var(--vzp-color-neutral-400);
   }
 
   @media (min-width: 48em) {
@@ -186,8 +188,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .vzp-services__intro {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--vzp-spacing-stack-paragraph) var(--vzp-space-16);
-      font-size: var(--vzp-font-size-400);
-      line-height: var(--vzp-line-height-700);
     }
 
     .vzp-services__intro > p:nth-child(1) {
@@ -204,48 +204,28 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
     .vzp-steps {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--vzp-spacing-grid-gutter);
       margin-block-start: var(--vzp-space-16);
     }
 
-    .vzp-step {
-      padding: var(--vzp-space-8);
-    }
-
-    .vzp-step__text {
-      font-size: var(--vzp-font-size-400);
-      line-height: var(--vzp-line-height-700);
-    }
-
-    .vzp-step + .vzp-step {
-      border-block-start: 0;
-      border-inline-start: var(--vzp-border-width-100) solid var(--vzp-color-border-default);
+    .vzp-services__portfolio-title {
+      margin-block-start: var(--vzp-space-20);
     }
 
     .vzp-portfolio {
       margin-block-start: var(--vzp-space-10);
     }
 
-    .vzp-portfolio__item {
-      min-block-size: 4.25rem;
-      align-items: center;
-      padding: var(--vzp-space-4) var(--vzp-space-6);
-      font-size: var(--vzp-font-size-450);
+    .vzp-portfolio__group {
+      gap: var(--vzp-space-8);
     }
 
-    .vzp-portfolio__list {
-      margin-block-start: var(--vzp-space-8);
+    .vzp-portfolio__item {
+      padding: var(--vzp-space-4) var(--vzp-space-6);
     }
 
     .vzp-portfolio__list--two-col {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .vzp-portfolio__item {
-      align-items: flex-start;
-    }
-
-    .vzp-portfolio__num {
-      padding-block-start: 0.2em;
     }
   }
 
@@ -259,7 +239,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     /* Beide Gruppentexte gleich hoch, damit die Listen auf einer Linie
        beginnen - wie im Entwurf. */
     .vzp-portfolio__text {
-      min-block-size: calc(2 * var(--vzp-line-height-500) * 1em);
+      min-block-size: calc(2 * var(--vzp-typography-body-compact-line-height));
     }
   }
 </style>

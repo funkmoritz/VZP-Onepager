@@ -5,6 +5,7 @@ import forumMarkt from '../../assets/images/forum-markt-spezial-2026.jpg';
 import forumOktober from '../../assets/images/forum-oktober-2026.jpg';
 import { NEWS } from '../../data/content';
 import Button from '../Button.astro';
+import Icon from '../ui/Icon.astro';
 import Overline from '../ui/Overline.astro';
 import ResponsiveText from '../ui/ResponsiveText.astro';
 import Section from '../ui/Section.astro';
@@ -61,15 +62,15 @@ const hiddenIds = NEWS.issues
             class="vzp-news-card__image"
           />
           <div class="vzp-news-card__body">
-            <Overline class="vzp-desktop-only">{issue.category}</Overline>
-            <h3 class="vzp-news-card__title">{issue.title}</h3>
-            <p class="vzp-news-card__text vzp-desktop-only">{issue.text}</p>
-            <div class="vzp-news-card__meta">
+            <Overline>{issue.category}</Overline>
+            <h3 class="vzp-card-title-serif">{issue.title}</h3>
+            <p class="vzp-body-compact vzp-news-card__text">{issue.text}</p>
+            <div class="vzp-body-compact vzp-news-card__meta">
               <time datetime={issue.iso}>{issue.date}</time>
               {/* Ein Link pro Karte; die ganze Karte ist ueber ::after
                     klickbar, ohne verschachtelte interaktive Elemente. */}
               <a
-                class="vzp-news-card__link"
+                class="vzp-link vzp-link--standalone vzp-news-card__link"
                 href={issue.href}
                 target={issue.external ? '_blank' : undefined}
                 rel={issue.external ? 'noopener' : undefined}
@@ -79,7 +80,7 @@ const hiddenIds = NEWS.issues
                   : {issue.title}
                   {issue.external ? ' (PDF, neues Fenster)' : ' (E-Mail)'}
                 </span>
-                <span aria-hidden="true"> →</span>
+                <Icon name="arrow-right" />
               </a>
             </div>
           </div>
@@ -106,22 +107,18 @@ const hiddenIds = NEWS.issues
 </Section>
 
 <style>
-  .vzp-news__header {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--vzp-space-4) var(--vzp-space-8);
-    align-items: flex-end;
-    justify-content: space-between;
-  }
-
-  .vzp-news__header :global(.vzp-section-header__lead) {
+  /*
+   * Figma "Aktuelles": Kopf max. 576 px, drei News-Cards (Bild 240 px,
+   * Inhalt 24 px Padding, 12 px Abstand), darunter der Newsletter-Kasten.
+   */
+  .vzp-news__header :global(.vzp-section-header) {
     max-inline-size: 36rem;
   }
 
   .vzp-news__list {
     display: grid;
     gap: var(--vzp-space-4);
-    margin: var(--vzp-space-6) 0 0;
+    margin: var(--vzp-space-10) 0 0;
     padding: 0;
     list-style: none;
   }
@@ -131,7 +128,9 @@ const hiddenIds = NEWS.issues
     position: relative;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
     border: var(--vzp-card-border-width) solid var(--vzp-card-border-color);
+    border-radius: var(--vzp-card-radius);
     background-color: var(--vzp-card-background);
     transition:
       border-color var(--vzp-motion-state-change) var(--vzp-easing-standard),
@@ -146,7 +145,7 @@ const hiddenIds = NEWS.issues
   .vzp-news-card__image {
     display: block;
     inline-size: 100%;
-    aspect-ratio: 16 / 9;
+    block-size: 15rem;
     object-fit: cover;
   }
 
@@ -154,39 +153,23 @@ const hiddenIds = NEWS.issues
     display: flex;
     flex: 1;
     flex-direction: column;
-    padding: var(--vzp-space-4);
-  }
-
-  .vzp-news-card__title {
-    font-family: var(--vzp-typography-heading-family);
-    font-size: var(--vzp-font-size-500);
-    font-weight: var(--vzp-font-weight-regular);
-    line-height: var(--vzp-line-height-300);
-    color: var(--vzp-color-text-primary);
+    gap: var(--vzp-space-3);
+    padding: var(--vzp-card-padding);
   }
 
   .vzp-news-card__text {
-    margin-block-start: var(--vzp-space-2);
-    font-size: var(--vzp-font-size-300);
-    line-height: var(--vzp-line-height-500);
     color: var(--vzp-color-text-secondary);
   }
 
   .vzp-news-card__meta {
     display: flex;
-    gap: var(--vzp-space-4);
-    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--vzp-space-2) var(--vzp-space-4);
+    align-items: center;
     justify-content: space-between;
     margin-block-start: auto;
-    padding-block-start: var(--vzp-space-2);
-    font-size: var(--vzp-font-size-200);
+    padding-block-start: var(--vzp-space-3);
     color: var(--vzp-color-text-secondary);
-  }
-
-  .vzp-news-card__link {
-    font-weight: var(--vzp-font-weight-semibold);
-    color: var(--vzp-color-link-default);
-    text-decoration: none;
   }
 
   /* Gesamte Karte als Klickflaeche. */
@@ -194,10 +177,6 @@ const hiddenIds = NEWS.issues
     content: '';
     position: absolute;
     inset: 0;
-  }
-
-  .vzp-news-card:hover .vzp-news-card__link {
-    text-decoration: underline;
   }
 
   /* Fokusring um die ganze Karte statt um den kleinen Link. */
@@ -218,26 +197,8 @@ const hiddenIds = NEWS.issues
   @media (min-width: 48em) {
     .vzp-news__list {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--vzp-space-8);
+      gap: var(--vzp-spacing-grid-gutter);
       margin-block-start: var(--vzp-space-12);
-    }
-
-    .vzp-news-card__image {
-      aspect-ratio: 3 / 2;
-    }
-
-    .vzp-news-card__body {
-      gap: var(--vzp-space-3);
-      padding: var(--vzp-space-8) var(--vzp-space-8) var(--vzp-space-6);
-    }
-
-    .vzp-news-card__title {
-      font-size: var(--vzp-font-size-700);
-    }
-
-    .vzp-news-card__meta {
-      padding-block-start: var(--vzp-space-6);
-      font-size: var(--vzp-font-size-300);
     }
   }
 </style>

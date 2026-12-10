@@ -2,196 +2,148 @@
 import { Picture } from 'astro:assets';
 import webinarImage from '../../assets/images/webinar-versicherungskosten.jpg';
 import { EVENTS } from '../../data/content';
-import Overline from '../ui/Overline.astro';
-import PlusIcon from '../ui/PlusIcon.astro';
+import Icon from '../ui/Icon.astro';
 import ResponsiveText from '../ui/ResponsiveText.astro';
 import Section from '../ui/Section.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
 
 /*
- * Events & Webinare: ein Featured-Termin (ehemals Overlay 4) auf dem
- * Hellblaues Band als Zaesur. Kerninfos (Format, Titel, Termin) bleiben immer
- * sichtbar; mobil sind die Detailtexte einklappbar, der Webinar-Eintrag ist
- * standardmaessig geoeffnet. Ab 48em ist alles offen und ohne Umschalter.
+ * Events & Webinare: Figma-Komponente "Card Webinar" (Card/Event).
  *
- * Anmeldung: jeder Termin fuehrt auf sein eigenes Microsoft-Teams-Event -
- * deshalb ist die Terminliste selbst der CTA und nicht ein Sammel-Button.
+ * Desktop: links Kopf, Bild, Teaser und Details; rechts eine 400 px breite
+ * Terminspalte - die Termine stehen auf Hoehe des Bildes, die Mehrwerte
+ * beginnen auf Hoehe des Fliesstexts. Mobil gestapelt in Lesereihenfolge:
+ * Kopf, Bild, Teaser, Details, Mehrwerte, Termine - alles offen, ohne
+ * Umschalter.
+ *
+ * Die DOM-Reihenfolge ist die mobile; das Desktop-Raster ordnet nur visuell
+ * um. Anmeldung: jeder Termin fuehrt auf sein eigenes Microsoft-Teams-Event.
  */
 const event = EVENTS.featured;
-const panelId = `${event.id}-details`;
+const [intro, ...details] = event.body;
 ---
 
-<Section id="events" labelledby="events-titel" tone="accent">
-  <SectionHeader id="events-titel" overline={EVENTS.overline} title={EVENTS.title} size="sm">
+<Section id="events" labelledby="events-titel" tone="surface">
+  <SectionHeader id="events-titel" overline={EVENTS.overline} title={EVENTS.title}>
     <p>{EVENTS.lead}</p>
   </SectionHeader>
 
-  <div class="vzp-events__list">
-    <article class="vzp-event" aria-labelledby={`${event.id}-titel`}>
-      <div class="vzp-event__head">
-        <div class="vzp-event__heading">
-          <p class="vzp-event__meta">
-            <span class="vzp-badge">{event.badge}</span>
-            <span class="vzp-overline vzp-overline--muted vzp-event__meta-text">
-              <ResponsiveText text={event.meta} />
-            </span>
+  <article class="vzp-event" aria-labelledby={`${event.id}-titel`}>
+    <header class="vzp-event__head">
+      <p class="vzp-event__meta">
+        <span class="vzp-badge">{event.badge}</span>
+        <span class="vzp-overline">
+          <ResponsiveText text={event.meta} />
+        </span>
+      </p>
+      <h3 id={`${event.id}-titel`} class="vzp-h3-serif">
+        <ResponsiveText text={event.title} />
+      </h3>
+    </header>
+
+    {/* Motiv der Bestandsseite, rein illustrativ: leerer Alternativtext. */}
+    <div class="vzp-event__media">
+      <Picture
+        src={webinarImage}
+        alt=""
+        formats={['avif', 'webp']}
+        widths={[360, 718]}
+        sizes="(min-width: 64em) 46rem, 100vw"
+        loading="lazy"
+        class="vzp-event__image"
+      />
+    </div>
+
+    <div class="vzp-event__body">
+      {intro && (
+        <p>
+          <ResponsiveText text={intro} />
+        </p>
+      )}
+
+      <div class="vzp-event__details">
+        {details.map((paragraph) => (
+          <p>
+            <ResponsiveText text={paragraph} />
           </p>
-          <h3 id={`${event.id}-titel`} class="vzp-card-title-serif vzp-event__title">
-            <ResponsiveText text={event.title} />
-          </h3>
-        </div>
-        <button
-          type="button"
-          class="vzp-toggle-square"
-          aria-expanded="true"
-          aria-controls={panelId}
-          data-disclosure-trigger
-          data-disclosure-mobile
-        >
-          <span class="sr-only">Details zum Webinar</span>
-          <PlusIcon />
-        </button>
-      </div>
+        ))}
 
-      <div
-        id={panelId}
-        class="vzp-event__panel"
-        data-disclosure-panel
-        data-disclosure-mobile
-        data-open
-      >
-        <div class="vzp-event__body">
-          {/* Motiv der Bestandsseite, rein illustrativ: leerer Alternativtext. */}
-          <Picture
-            src={webinarImage}
-            alt=""
-            formats={['avif', 'webp']}
-            widths={[360, 718]}
-            sizes="(min-width: 48em) 36rem, 100vw"
-            loading="lazy"
-            class="vzp-event__image"
-          />
-
-          {event.body.map((paragraph) => (
-            <p>
-              <ResponsiveText text={paragraph} />
-            </p>
-          ))}
-
-          <ul class="vzp-event__levers" role="list">
-            {event.levers.map((lever) => (
-              <li>{lever}</li>
-            ))}
-          </ul>
-
-          <p>{event.closing.desktop}</p>
-
-          <h4 class="vzp-overline vzp-overline--muted vzp-event__benefits-title">
-            {event.benefitsLabel}
-          </h4>
-          <ul class="vzp-event__benefits" role="list">
-            {event.benefits.map((benefit) => (
-              <li>
-                <ResponsiveText text={benefit} />
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <aside class="vzp-event__aside" aria-label="Termine und Anmeldung">
-          {/* Mobil nur fuer Screenreader: die Terminliste steht dort direkt
-              unter dem Fliesstext und braucht optisch keine Zwischenzeile -
-              aus der Ueberschriftengliederung darf sie trotzdem nicht fallen. */}
-          <Overline as="h4" class="max-tablet:sr-only">
-            {event.datesLabel}
-          </Overline>
-          <ul class="vzp-event__dates" role="list">
-            {event.dates.map((slot) => (
-              <li class="vzp-event__date">
-                <a class="vzp-event__date-link" href={slot.href} target="_blank" rel="noopener">
-                  <span>
-                    <time datetime={slot.iso}>{slot.date}</time>
-                    <span class="vzp-event__date-time">{slot.time}</span>
-                  </span>
-                  <span class="vzp-event__date-cta">
-                    {event.registerLabel}
-                    <span class="sr-only">
-                      : {slot.date}, {slot.time} (Microsoft Teams, neues Fenster)
-                    </span>
-                    <span aria-hidden="true"> →</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </aside>
-      </div>
-    </article>
-
-    {EVENTS.more.length > 0 && (
-      <section class="vzp-events__more" aria-labelledby="weitere-termine-titel">
-        {/* Mobil nur fuer Screenreader sichtbar - die Ueberschriftenhierarchie bleibt erhalten. */}
-        <h3 id="weitere-termine-titel" class="vzp-overline vzp-overline--muted max-tablet:sr-only">
-          {EVENTS.moreLabel}
-        </h3>
-        <ul class="vzp-events__more-list" role="list">
-          {EVENTS.more.map((item) => (
-            <li class="vzp-more-event">
-              <div class="vzp-more-event__head">
-                <div>
-                  <p class="vzp-overline vzp-more-event__overline">{item.overline}</p>
-                  <h4 class="vzp-more-event__title">
-                    {item.title}
-                    <span class="vzp-desktop-only">{item.titleSuffix}</span>
-                  </h4>
-                </div>
-                <button
-                  type="button"
-                  class="vzp-toggle-square"
-                  aria-expanded="false"
-                  aria-controls={item.id}
-                  data-disclosure-trigger
-                  data-disclosure-mobile
-                >
-                  <span class="sr-only">Details: {item.title}</span>
-                  <PlusIcon />
-                </button>
-              </div>
-              <div
-                id={item.id}
-                class="vzp-more-event__panel"
-                data-disclosure-panel
-                data-disclosure-mobile
-              >
-                <p>{item.text}</p>
-              </div>
-            </li>
+        <ul class="vzp-bullets" role="list">
+          {event.levers.map((lever) => (
+            <li>{lever}</li>
           ))}
         </ul>
-      </section>
-    )}
-  </div>
+
+        <p>{event.closing.desktop}</p>
+      </div>
+    </div>
+
+    <section class="vzp-event__benefits" aria-labelledby={`${event.id}-mehrwerte`}>
+      <h4 id={`${event.id}-mehrwerte`} class="vzp-overline vzp-event__benefits-title">
+        {event.benefitsLabel}
+      </h4>
+      <ul class="vzp-bullets vzp-event__benefit-list" role="list">
+        {event.benefits.map((benefit) => (
+          <li>
+            <ResponsiveText text={benefit} />
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="vzp-event__dates" aria-labelledby={`${event.id}-termine`}>
+      <h4 id={`${event.id}-termine`} class="vzp-overline">
+        {event.datesLabel}
+      </h4>
+      <ul class="vzp-event__date-list" role="list">
+        {event.dates.map((slot) => (
+          <li class="vzp-event__date">
+            <p class="vzp-event__date-block">
+              <time class="vzp-label-lg-strong" datetime={slot.iso}>
+                {slot.date}
+              </time>
+              <span class="vzp-body-compact vzp-event__date-time">{slot.time}</span>
+            </p>
+            <a
+              class="vzp-link vzp-link--standalone vzp-event__date-link"
+              href={slot.href}
+              target="_blank"
+              rel="noopener"
+            >
+              {event.registerLabel}
+              <span class="sr-only">
+                : {slot.date}, {slot.time} (Microsoft Teams, öffnet in neuem Tab)
+              </span>
+              <Icon name="caret-right" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
 </Section>
 
 <style>
-  .vzp-events__list {
-    margin-block-start: var(--vzp-space-6);
-  }
-
-  /* --- Featured-Event --------------------------------------------------- */
+  /* --- Karte ------------------------------------------------------------ */
   .vzp-event {
-    border: var(--vzp-border-width-100) solid var(--vzp-color-border-on-accent);
-    background-color: var(--vzp-color-surface-default);
+    --event-pad-x: var(--vzp-spacing-component-md);
+    --event-pad-y: var(--vzp-card-padding);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--vzp-spacing-stack-heading-body-lg);
+    margin-block-start: var(--vzp-space-10);
+    padding: var(--event-pad-y) var(--event-pad-x);
+    border: var(--vzp-card-border-width) solid var(--vzp-card-border-color);
+    border-radius: var(--vzp-card-radius);
+    background-color: var(--vzp-card-background);
+    color: var(--vzp-color-text-primary);
   }
 
   .vzp-event__head {
     display: flex;
-    gap: var(--vzp-space-4);
-    align-items: flex-start;
-    justify-content: space-between;
-    padding: var(--vzp-space-4);
-    border-inline-start: var(--vzp-border-width-300) solid var(--vzp-color-action-accent);
-    background-color: var(--vzp-color-background-default);
+    flex-direction: column;
+    gap: var(--vzp-spacing-stack-heading-body);
   }
 
   .vzp-event__meta {
@@ -201,351 +153,187 @@ const panelId = `${event.id}-details`;
     align-items: center;
   }
 
-  .vzp-event__meta-text {
-    font-weight: var(--vzp-font-weight-semibold);
-  }
-
-  /* Badge (Kategorie): einzige Akzentflaeche - weisse 11-px-Versalien auf
-     Accent 700 erreichen 5,7:1. */
+  /* Badge: 20 px, Radius full, Info-Farbe mit weissem Label (6,00:1). */
   .vzp-badge {
     display: inline-flex;
     align-items: center;
-    padding: var(--vzp-space-1) var(--vzp-space-2);
-    background-color: var(--vzp-color-action-accent);
+    min-block-size: 1.25rem;
+    padding-inline: var(--vzp-space-2);
+    border-radius: var(--vzp-radius-full);
+    background-color: var(--vzp-color-feedback-info);
     color: var(--vzp-color-text-on-action);
-    font-size: 0.6875rem;
-    font-weight: var(--vzp-font-weight-bold);
-    line-height: var(--vzp-line-height-300);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .vzp-event__title {
-    margin-block-start: var(--vzp-space-3);
-    font-size: var(--vzp-font-size-500);
-  }
-
-  /* Quadratischer Umschalter 44 x 44 (Touch-Mindestgroesse). */
-  .vzp-toggle-square {
-    display: inline-grid;
-    place-items: center;
-    flex-shrink: 0;
-    inline-size: var(--vzp-size-touch-min);
-    block-size: var(--vzp-size-touch-min);
-    border: var(--vzp-border-width-100) solid var(--vzp-color-text-secondary);
-    border-radius: var(--vzp-radius-interactive);
-    background-color: var(--vzp-color-surface-default);
-    color: var(--vzp-color-action-primary);
-    cursor: pointer;
-    transition: background-color var(--vzp-motion-state-change) var(--vzp-easing-standard);
-  }
-
-  .vzp-toggle-square:hover {
-    background-color: var(--vzp-button-secondary-background-hover);
-  }
-
-  .vzp-event__panel {
-    display: grid;
-    gap: var(--vzp-space-6);
-    padding: var(--vzp-space-5) var(--vzp-space-4);
-    border-block-start: var(--vzp-border-width-100) solid var(--vzp-color-border-default);
-  }
-
-  .vzp-event__body {
-    display: flex;
-    flex-direction: column;
-    gap: var(--vzp-space-3);
-    font-size: var(--vzp-font-size-450);
-    line-height: var(--vzp-line-height-600);
-    color: var(--vzp-color-text-primary);
+    font-size: var(--vzp-typography-caption-size);
+    line-height: var(--vzp-typography-caption-line-height);
+    letter-spacing: 0.01em;
   }
 
   .vzp-event__image {
     display: block;
     inline-size: 100%;
+    block-size: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    margin-block-end: var(--vzp-space-2);
   }
 
-  /* Die zwei Hebel aus dem Webinartext. */
-  .vzp-event__levers {
-    display: grid;
-    gap: var(--vzp-space-2);
+  .vzp-event__body,
+  .vzp-event__details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vzp-spacing-stack-paragraph);
+  }
+
+  .vzp-event__body {
+    gap: var(--vzp-spacing-stack-heading-body-lg);
+  }
+
+  /* Listen-Zeile/Aufzaehlung: 6-px-Quadrat in Markenblau, Body/Medium. */
+  .vzp-bullets {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vzp-spacing-component-sm);
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: var(--vzp-font-size-400);
-    line-height: var(--vzp-line-height-500);
   }
 
-  .vzp-event__levers > li {
+  .vzp-bullets > li {
     position: relative;
     padding-inline-start: var(--vzp-space-4);
   }
 
-  .vzp-event__levers > li::before {
+  .vzp-bullets > li::before {
     content: '';
     position: absolute;
-    inset-block-start: 0.55em;
+    inset-block-start: 0.625rem;
     inset-inline-start: 0;
     inline-size: 0.375rem;
     block-size: 0.375rem;
-    background-color: var(--vzp-color-border-brand);
+    background-color: var(--vzp-color-text-brand);
   }
 
-  .vzp-event__benefits-title {
-    margin-block-start: var(--vzp-space-2);
-  }
-
+  /* --- Mehrwerte --------------------------------------------------------- */
   .vzp-event__benefits {
-    display: grid;
-    gap: var(--vzp-space-2);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: var(--vzp-font-size-400);
-    line-height: var(--vzp-line-height-400);
-  }
-
-  .vzp-event__benefits > li {
-    position: relative;
-    padding-inline-start: var(--vzp-space-4);
-  }
-
-  /* Mobil runde Marke, ab 48em blaues Quadrat (Entwurf 1a/1b). */
-  .vzp-event__benefits > li::before {
-    content: '';
-    position: absolute;
-    inset-block-start: 0.55em;
-    inset-inline-start: 0;
-    inline-size: 0.3125rem;
-    block-size: 0.3125rem;
-    border-radius: var(--vzp-radius-full);
-    background-color: var(--vzp-color-text-primary);
-  }
-
-  .vzp-event__aside {
     display: flex;
     flex-direction: column;
-    gap: var(--vzp-space-4);
+    gap: var(--vzp-spacing-component-md);
+    padding-block-start: var(--vzp-spacing-component-md);
   }
 
+  /* Mobil neutraler Zwischentitel, ab 64em Akzent (Figma). */
+  .vzp-event__benefits-title {
+    color: var(--vzp-color-text-secondary);
+  }
+
+  /* --- Termine ----------------------------------------------------------- */
   .vzp-event__dates {
-    display: grid;
-    gap: var(--vzp-space-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--vzp-spacing-component-md);
+  }
+
+  .vzp-event__date-list {
     margin: 0;
     padding: 0;
     list-style: none;
+    border: var(--vzp-border-hairline) solid var(--vzp-card-border-color);
   }
 
+  /* Listen-Zeile/Termin: Padding 20, Trennlinie ausser in der letzten Zeile. */
   .vzp-event__date {
-    border-inline-start: var(--vzp-border-width-200) solid var(--vzp-color-border-brand);
-  }
-
-  /* Jeder Termin ist zugleich der Anmeldelink auf das Teams-Event. */
-  .vzp-event__date-link {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--vzp-space-3);
     align-items: center;
-    justify-content: space-between;
-    min-block-size: var(--vzp-size-touch-min);
-    padding-inline-start: var(--vzp-space-3);
-    font-size: var(--vzp-font-size-300);
-    line-height: var(--vzp-line-height-400);
-    color: var(--vzp-color-text-secondary);
-    text-decoration: none;
-    transition: background-color var(--vzp-motion-state-change) var(--vzp-easing-standard);
+    padding: var(--vzp-space-5);
   }
 
-  .vzp-event__date-link:hover {
-    background-color: var(--vzp-button-secondary-background-hover);
+  .vzp-event__date + .vzp-event__date {
+    border-block-start: var(--vzp-border-hairline) solid var(--vzp-color-border-default);
   }
 
-  .vzp-event__date-link time {
-    display: block;
-    font-weight: var(--vzp-font-weight-semibold);
-    color: var(--vzp-color-text-primary);
+  .vzp-event__date-block {
+    display: flex;
+    flex-direction: column;
+    white-space: nowrap;
   }
 
   .vzp-event__date-time {
-    display: block;
-  }
-
-  .vzp-event__date-cta {
-    flex-shrink: 0;
-    font-weight: var(--vzp-font-weight-semibold);
-    color: var(--vzp-color-link-default);
-  }
-
-  .vzp-event__date-link:hover .vzp-event__date-cta {
-    text-decoration: underline;
-  }
-
-  /* --- Weitere Termine ------------------------------------------------- */
-  .vzp-events__more-list {
-    display: grid;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .vzp-more-event {
-    border: var(--vzp-border-width-100) solid var(--vzp-color-border-on-accent);
-    border-block-start: 0;
-    border-inline-start: var(--vzp-border-width-300) solid var(--vzp-color-action-accent);
-    background-color: var(--vzp-color-background-default);
-  }
-
-  .vzp-more-event__head {
-    display: flex;
-    gap: var(--vzp-space-4);
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--vzp-space-4);
-  }
-
-  .vzp-more-event__overline {
-    font-size: 0.6875rem;
     color: var(--vzp-color-text-secondary);
   }
 
-  .vzp-more-event__title {
-    margin-block-start: var(--vzp-space-1);
-    font-family: var(--vzp-typography-heading-family);
-    font-size: var(--vzp-font-size-500);
-    font-weight: var(--vzp-font-weight-regular);
-    line-height: var(--vzp-line-height-300);
-    color: var(--vzp-color-text-secondary);
+  /* Sichtbar 26 px hoch, die Klickflaeche reicht auf 44 px. */
+  .vzp-event__date-link {
+    min-block-size: var(--vzp-size-touch-min);
+    white-space: nowrap;
   }
 
-  .vzp-more-event__panel {
-    padding: 0 var(--vzp-space-4) var(--vzp-space-4);
-    font-size: var(--vzp-font-size-300);
-    line-height: var(--vzp-line-height-500);
-    color: var(--vzp-color-text-secondary);
-  }
-
+  /* --- Desktop: Inhalt links, Terminspalte rechts ------------------------- */
   @media (min-width: 48em) {
-    .vzp-events__list {
+    .vzp-event {
       margin-block-start: var(--vzp-space-12);
     }
 
-    /* Zweispaltig: links Inhalt (Papierweiss, Akzent-Kante), rechts Termine. */
+    /* Figma: Link mit 20 px Innenabstand; mobil entfaellt er, damit die
+       Zeile auf 390 px nicht umbricht. */
+    .vzp-event__date-link {
+      padding-inline: var(--vzp-space-5);
+    }
+  }
+
+  @media (min-width: 64em) {
     .vzp-event {
+      --event-pad-x: var(--vzp-card-padding-desktop);
+      --event-pad-y: var(--vzp-card-padding-desktop);
+      --aside: 25rem;
+
+      position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      grid-template-columns: minmax(0, 1fr) calc(var(--aside) - 2 * var(--event-pad-x));
       grid-template-areas:
-        'head aside'
-        'body aside';
-      grid-template-rows: auto 1fr;
+        'head .'
+        'media dates'
+        'body benefits';
+      row-gap: var(--vzp-spacing-stack-heading-body-lg);
+      column-gap: calc(2 * var(--event-pad-x));
+    }
+
+    /* Trennlinie der Terminspalte ueber die volle Kartenhoehe. */
+    .vzp-event::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: var(--aside);
+      border-inline-start: var(--vzp-border-hairline) solid var(--vzp-card-border-color);
     }
 
     .vzp-event__head {
       grid-area: head;
-      padding: var(--vzp-space-10) var(--vzp-space-10) 0;
     }
 
-    .vzp-event__panel {
-      display: contents;
+    .vzp-event__media {
+      grid-area: media;
     }
 
     .vzp-event__body {
       grid-area: body;
-      gap: var(--vzp-space-4);
-      padding: var(--vzp-space-6) var(--vzp-space-10) var(--vzp-space-10);
-      border-inline-start: var(--vzp-border-width-300) solid var(--vzp-color-action-accent);
-      background-color: var(--vzp-color-background-default);
-      font-size: var(--vzp-font-size-400);
-    }
-
-    .vzp-event__title {
-      margin-block-start: var(--vzp-space-5);
-      font-size: var(--vzp-font-size-800);
-    }
-
-    .vzp-event__benefits-title {
-      margin-block-start: var(--vzp-space-4);
-    }
-
-    .vzp-event__benefits {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--vzp-space-4) var(--vzp-space-12);
-      font-size: var(--vzp-font-size-300);
-      line-height: var(--vzp-line-height-500);
-    }
-
-    .vzp-event__benefits > li::before {
-      inline-size: 0.375rem;
-      block-size: 0.375rem;
-      border-radius: 0;
-      background-color: var(--vzp-color-border-brand);
-    }
-
-    .vzp-event__aside {
-      grid-area: aside;
-      justify-content: center;
-      gap: var(--vzp-space-6);
-      padding: var(--vzp-space-10);
-      border-inline-start: var(--vzp-border-width-100) solid var(--vzp-color-border-default);
     }
 
     .vzp-event__dates {
-      gap: 0;
-      margin-block-start: calc(-1 * var(--vzp-space-2));
-      border: var(--vzp-border-width-100) solid var(--vzp-color-border-default);
+      grid-area: dates;
+      align-self: center;
     }
 
-    .vzp-event__date {
-      border: 0;
+    .vzp-event__benefits {
+      grid-area: benefits;
+      padding-block-start: var(--vzp-spacing-component-sm);
     }
 
-    .vzp-event__date + .vzp-event__date {
-      border-block-start: var(--vzp-border-width-100) solid var(--vzp-color-border-default);
+    .vzp-event__benefits-title {
+      color: var(--vzp-color-text-accent);
     }
 
-    .vzp-event__date-link {
-      padding: var(--vzp-space-5);
-    }
-
-    .vzp-event__date-link time {
-      font-size: var(--vzp-font-size-450);
-    }
-
-    /* Weitere Termine als zweispaltige Platzhalter-Karten. */
-    .vzp-events__more {
-      margin-block-start: var(--vzp-space-8);
-    }
-
-    .vzp-events__more-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      margin-block-start: var(--vzp-space-4);
-      border: var(--vzp-border-width-100) solid var(--vzp-color-border-on-accent);
-    }
-
-    .vzp-more-event {
-      padding: var(--vzp-space-8);
-      border: 0;
-      border-inline-start: var(--vzp-border-width-300) solid var(--vzp-color-action-accent);
-    }
-
-    .vzp-more-event__head {
-      padding: 0;
-    }
-
-    .vzp-more-event__overline {
-      font-size: var(--vzp-font-size-100);
-      color: var(--vzp-color-accent-800);
-    }
-
-    .vzp-more-event__title {
-      margin-block-start: var(--vzp-space-3);
-      font-size: var(--vzp-font-size-700);
-    }
-
-    .vzp-more-event__panel {
-      margin-block-start: var(--vzp-space-3);
-      padding: 0;
+    .vzp-event__benefit-list {
+      gap: var(--vzp-spacing-component-md);
     }
   }
 </style>

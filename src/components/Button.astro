@@ -54,15 +54,16 @@ const Tag = href ? 'a' : 'button';
     /* min-block-size statt block-size: bei 200 % Textzoom darf der Button
        wachsen, statt die Beschriftung zu beschneiden (WCAG 1.4.4). */
     min-block-size: var(--vzp-button-height-md);
+    min-inline-size: var(--vzp-button-min-width-md);
     padding-inline: var(--vzp-button-padding-x-md);
 
-    border: var(--vzp-border-width-100) solid transparent;
+    border: var(--vzp-button-border-width) solid transparent;
     border-radius: var(--vzp-button-radius);
 
     font-family: var(--vzp-typography-ui-family);
-    font-size: var(--vzp-button-label-size);
+    font-size: var(--vzp-typography-button-label-size);
     font-weight: var(--vzp-button-label-weight);
-    line-height: var(--vzp-line-height-300);
+    line-height: var(--vzp-typography-button-label-line-height);
     text-align: center;
     text-decoration: none;
 
@@ -75,12 +76,17 @@ const Tag = href ? 'a' : 'button';
 
   .vzp-button--sm {
     min-block-size: var(--vzp-button-height-sm);
+    min-inline-size: 0;
     padding-inline: var(--vzp-button-padding-x-sm);
   }
 
+  /* Figma "Button/Primary|Secondary, Size=Large": Label 17 px. */
   .vzp-button--lg {
     min-block-size: var(--vzp-button-height-lg);
+    min-inline-size: var(--vzp-button-min-width-lg);
     padding-inline: var(--vzp-button-padding-x-lg);
+    font-size: var(--vzp-typography-button-label-lg-size);
+    line-height: var(--vzp-typography-button-label-lg-line-height);
   }
 
   .vzp-button--primary {

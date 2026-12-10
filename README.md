@@ -70,7 +70,7 @@ Node.js 20+ (entwickelt mit v22).
     │   ├── robots.txt.ts   # robots.txt inkl. Sitemap-Verweis und KI-Crawlern
     │   └── llms.txt.ts     # Kurzfassung der Seite für Sprachmodelle (GEO)
     ├── scripts/
-    │   └── disclosure.ts   # Inline-Accordions (Kurzvita, Webinar, „Ältere Ausgaben“)
+    │   └── disclosure.ts   # Inline-Accordions (Kurzvita, „Ältere Ausgaben“)
     └── styles/
         ├── tokens.css      # GENERIERT — nicht von Hand bearbeiten
         ├── fonts.css       # @font-face, selbst gehostet
@@ -123,7 +123,7 @@ falschen URLs.
 ### Geprüft
 
 Derselbe Build wurde aus dem Webroot und aus `/kunden/vzp/` ausgeliefert:
-in beiden Fällen 0 × 404, CSS und beide Schriftfamilien geladen, alle 248
+in beiden Fällen 0 × 404, CSS und beide Schriftfamilien geladen, alle
 Design-Tokens aufgelöst, alle 10 Bilder vollständig.
 
 ## Layout
@@ -194,8 +194,9 @@ Scroll-Spy und die Abschnitte in `index.astro` lesen aus derselben Liste.
   unmarkiert – das Erfolgskriterium nimmt sie aus.
 - **Inline-Accordions** (`src/scripts/disclosure.ts`) nach ARIA-APG: Zustand in
   `aria-expanded`/`data-open`, Sichtbarkeit per CSS. `data-disclosure-mobile`
-  macht ein Panel nur unter 48em einklappbar (Webinar, weitere Termine,
-  ältere Forum-Ausgaben). Ohne JavaScript ist alles offen.
+  macht ein Panel nur unter 48em einklappbar (ältere Forum-Ausgaben). Die
+  Kurzvita der Geschäftsführung klappt auf allen Breiten. Die Webinar-Karte ist
+  laut Figma überall vollständig offen. Ohne JavaScript ist alles offen.
 - **Rechtstexte** stehen als Blöcke (`p`, `ul`, `address`, `h3`) in
   `src/data/legal.ts`; `LegalText` rendert sie und löst Inline-Links der Form
   `[Beschriftung](ziel)` auf, damit die Absätze in den Daten lesbar bleiben.
@@ -208,21 +209,19 @@ Scroll-Spy und die Abschnitte in `index.astro` lesen aus derselben Liste.
 
 ### Abweichungen vom Design System (begründet)
 
-Zwei Token-Werte sind im Komponenten-CSS bewusst übersteuert, weil sie die
-Kontrastanforderungen nicht erfüllen. Beide stehen so auch in `vzp-tokens.json`
-und sollten dort korrigiert werden – bis dahin gilt die lokale Abweichung:
+**Farbe der Aktionen.** Die Figma-Variablen (Stand Dezember 2026) lösen
+`action/primary`, `link/default` und `feedback/info` auf blue-500 `#007FB3` auf.
+Auf Weiß erreicht das nur **4,48:1**, für Buttonbeschriftung, Links und
+Badge-Text unter 18,66 px verlangt WCAG 1.4.3 aber 4,5:1. Die Figma-Datei sagt
+an anderer Stelle selbst, dass Interaktives blue-600 `#006A96` (6,00:1) nutzt
+(Farbsystem-Hinweis, Doku zu Link und Input). Der Code bleibt deshalb bei
+blue-600. Umstellen auf `#007FB3`, falls das ausdrücklich gewünscht ist:
+`semantic.color.action.primary`, `link.default` und `feedback.info` in
+`vzp-tokens.json` auf `{color.blue.500}` setzen und `npm run tokens` ausführen.
 
-| Stelle                               | Token-Wert            | Kontrast | Verwendet                 |
-| ------------------------------------ | --------------------- | -------- | ------------------------- |
-| `--vzp-input-border-default`         | neutral-300 `#BFBCB8` | 1,89:1   | `text-secondary` (5,72:1) |
-| `--vzp-input-border-hover`           | neutral-400 `#969390` | 3,06:1   | `neutral-600` (7,67:1)    |
-| `.vzp-card-title-serif` (22 px mob.) | blue-500 `#007FB3`    | 4,48:1   | `blue-600` (6,00:1)       |
-
-WCAG 1.4.11 verlangt 3:1 für die Begrenzung von Bedienelementen; das weiße
-Eingabefeld hebt sich vom hellblauen Band nur mit 1,17:1 ab, der Rand ist also sein
-einziges Erkennungsmerkmal. `.vzp-card-title-serif` startet mobil bei 22 px und
-zählt damit nicht als „großer Text“ (4,5:1 statt 3:1). Derselbe Grund steht
-bereits beim Menü-Umschalter in `Header.astro`.
+Eingabefelder nutzen jetzt den Token `border/control` (neutral-500 `#686663`,
+5,72:1 auf Weiß) – die früheren lokalen Übersteuerungen in `Newsletter.astro`
+sind entfallen.
 
 Unbenutzt, aber im Design System vorhanden: `--vzp-button-tertiary-border`
 (neutral-300) erreicht auf Papierweiß nur 1,81:1. Vor dem ersten Einsatz der
@@ -274,10 +273,10 @@ sind `var()`-Referenzen auf die darunterliegende Ebene, keine kopierten Werte.
 Wer `--vzp-color-blue-500` ändert, ändert alles, was darauf aufbaut.
 
 ```
-248 CSS-Variablen   → :root  (128 primitive, 62 semantic, 58 component)
- 13 Overrides       → @media ab 48em / 80em und prefers-reduced-motion
-163 davon zusätzlich als Tailwind-Utilities
- 85 nur als var()   (Komponenten-Tokens, Dauern, Icon-/Touch-Größen, Measures)
+308 CSS-Variablen   → :root  (132 primitive, 113 semantic, 63 component)
+ 35 Overrides       → @media ab 48em / 64em / 80em und prefers-reduced-motion
+172 davon zusätzlich als Tailwind-Utilities
+136 nur als var()   (Komponenten-Tokens, Typo-Skala, Dauern, Icon-/Touch-Größen)
 ```
 
 ### Nutzung
@@ -309,7 +308,7 @@ nur als Variablen verfügbar: `duration-[var(--vzp-duration-fast)]`.
 npm run build && npm run tokens:verify
 ```
 
-Prüft jede der 248 Variablen und alle 13 Overrides gegen das **gebaute** CSS,
+Prüft jede der 308 Variablen und alle 35 Overrides gegen das **gebaute** CSS,
 inklusive Auflösung der `var()`-Ketten. Erkennt Wert-Drift, falsch gezielte
 Aliase und fehlende Media-Query-Overrides.
 
@@ -320,7 +319,8 @@ Aliase und fehlende Media-Query-Overrides.
 - [ ] `public/og-image.png` durch eine gestaltete Datei ersetzen – das generierte
       Bild setzt in Georgia/Arial, weil librsvg keine `@font-face` lädt und die
       Schriften EB Garamond/Roboto dort nicht verfügbar sind
-- [ ] Zwei Kontrast-Korrekturen in `vzp-tokens.json` nachziehen (Tabelle oben)
+- [ ] Mit der Gestaltung klären, ob Aktionen bei blue-600 bleiben (siehe
+      „Abweichungen vom Design System“)
 - [x] Offizielle Wortmarke in Blau (`public/logo.svg`) und invertiert für den
       Footer (`public/logo-invertiert.svg`)
 - [x] `site` in `astro.config.mjs` auf `https://www.vzp-online.de` gesetzt
@@ -369,36 +369,20 @@ Offen:
       „§ 5 Telemediengesetz (TGM)“ → „(TMG)“ sowie „Diese partnerschaftlichen
       Zusammenarbeit“ → „Diese partnerschaftliche Zusammenarbeit“ (Zitat Ullrich)
 - [ ] Alt-Texte prüfen (Stimmungsbilder sind bewusst dekorativ, `alt=""`)
-- [ ] **9 Tokens fehlen in `vzp-tokens.json`**, obwohl die Figma-Datei sie nutzt:
-      `typography-{display,lead,body-sm,overline}-{size,line-height}` und
-      `color-text-on-inverse-muted`. Siehe Abschnitt unten.
 
-## Bekannte Lücke zwischen Figma und JSON
+## Abgleich mit Figma (Stand Dezember 2026)
 
-Das Figma-Cover nennt **289 Variablen**, die JSON enthält **261**. Die Differenz
-ist nachweisbar, nicht geschätzt: Die Cover-Seite der Figma-Datei referenziert
-Tokens, die in der JSON nicht existieren.
+Die frühere Lücke zwischen Figma und `vzp-tokens.json` ist geschlossen. Die
+JSON enthält jetzt die komplette responsive Typo-Skala der Figma-Text-Styles
+(`--vzp-typography-{display,h1,…,button-label-lg}-{size,line-height}`, mobil als
+Basis, Overrides ab 48em und 64em), `typography/weight/heading` (SemiBold für
+alle Serif-Headlines) sowie die neuen Farb-, Rand- und Radius-Tokens aus Figma
+(`text/accent`, `text/on-inverse-muted`, `border/control`,
+`border/accent-state`, `border/hairline|emphasis|accent-top`, `radius/small`).
+Die Inverse-Farben folgen der Akzent-A-Fassung (`text-on-inverse` #F7FCFD,
+`text-on-inverse-muted` #DAF2F7, `link-inverse` #E6F3F9).
 
-Belegt fehlend (Werte aus Figma ausgelesen, Primitives dafür sind in der JSON
-bereits vorhanden):
-
-| Token                                   | Wert laut Figma | passendes Primitive in der JSON |
-| --------------------------------------- | --------------- | ------------------------------- |
-| `--vzp-typography-display-size`         | 64px            | `font.size.1100` (4rem)         |
-| `--vzp-typography-display-line-height`  | 67px            | –                               |
-| `--vzp-typography-lead-size`            | 22px            | `font.size.600` (1.375rem)      |
-| `--vzp-typography-lead-line-height`     | 34px            | –                               |
-| `--vzp-typography-body-sm-size`         | 14px            | `font.size.200` (0.875rem)      |
-| `--vzp-typography-body-sm-line-height`  | 22px            | –                               |
-| `--vzp-typography-overline-size`        | 12px            | `font.size.100` (0.75rem)       |
-| `--vzp-typography-overline-line-height` | 16px            | –                               |
-| `--vzp-color-text-on-inverse-muted`     | #DCC8C1         | `color.paper.300`               |
-
-Die JSON kennt nur `typography.body.md.*`, `typography.heading.family` und
-`typography.ui.family` – die semantische Typo-Skala der 22 Figma-Text-Styles
-fehlt weitgehend. Diese Tokens gehören in die JSON ergänzt, nicht in den Code;
-danach genügt `npm run tokens`.
-
-Gegenprobe: Die vier Tokens, die in **beiden** Quellen vorkommen, stimmen exakt
-überein (`background-inverse` #333333, `text-on-inverse` #F5E9E5,
-`link-inverse` und `focus-ring-inverse` #99CFE7).
+Die Typo-Klassen in `src/styles/typography.css` lesen nur noch diese Tokens und
+haben keine eigenen Media Queries mehr. Die Komponenten folgen den
+Figma-Seitenmodulen (Desktop 1440 und Mobile 390). Einzige bewusste Abweichung
+ist die Farbe der Aktionen (siehe oben).

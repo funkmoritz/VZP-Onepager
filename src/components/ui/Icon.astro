@@ -1,0 +1,60 @@
+---
+/**
+ * Icons des Design Systems (Figma "Icons & Motion"): Phosphor Regular im
+ * 24-px-Raster, Strich 1,5 px. Hier als Strichzeichnung nachgebaut, damit
+ * die Strichstaerke unabhaengig von der Darstellungsgroesse 1,5 px bleibt.
+ *
+ * Immer dekorativ (aria-hidden) - die Bedeutung traegt das Label daneben.
+ * `caret-down` dreht sich um 180 Grad, sobald der umgebende Button
+ * aria-expanded="true" traegt (Kurzvita-Disclosure).
+ */
+interface Props {
+  name: 'caret-right' | 'caret-down' | 'arrow-right';
+  /** Kantenlaenge in px (16 fuer Links, 20 fuer Buttons). */
+  size?: 16 | 20 | 24;
+  class?: string;
+}
+
+const { name, size = 16, class: className } = Astro.props;
+---
+
+<svg
+  class:list={['vzp-icon', `vzp-icon--${name}`, className]}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {name === 'caret-right' && (
+    <polyline points="9 4.5 16.5 12 9 19.5" vector-effect="non-scaling-stroke" />
+  )}
+  {name === 'caret-down' && (
+    <polyline points="4.5 9 12 16.5 19.5 9" vector-effect="non-scaling-stroke" />
+  )}
+  {name === 'arrow-right' && (
+    <>
+      <line x1="3.75" y1="12" x2="20.25" y2="12" vector-effect="non-scaling-stroke" />
+      <polyline points="13.5 5.25 20.25 12 13.5 18.75" vector-effect="non-scaling-stroke" />
+    </>
+  )}
+</svg>
+
+<style>
+  .vzp-icon {
+    flex-shrink: 0;
+  }
+
+  .vzp-icon--caret-down {
+    transition: rotate var(--vzp-motion-disclosure) var(--vzp-easing-standard);
+  }
+
+  :global([aria-expanded='true']) > .vzp-icon--caret-down {
+    rotate: 180deg;
+  }
+</style>

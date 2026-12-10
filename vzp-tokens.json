@@ -1,5 +1,5 @@
 {
-  "$description": "VZP Design System · Design Tokens v1.0 — abgeglichen mit Figma \"VZP Design System 1.0 – Website Relaunch\" (Akzent A). Markenfarben: #333333 #686663 #007FB3 #00AAAD #DAF2F7",
+  "$description": "VZP Design System · Design Tokens v1.0 — abgeglichen mit Figma \"VZP Design System 1.0 – Website Relaunch\" (Akzent A, Stand Dezember 2026). Markenfarben: #333333 #686663 #007FB3 #00AAAD #DAF2F7",
   "primitive": {
     "color": {
       "blue": {
@@ -1507,11 +1507,22 @@
         },
         "on": {
           "inverse": {
-            "$value": "{color.paper.100}",
+            "$value": "{color.paper.50}",
             "$type": "color",
             "$extensions": {
               "de.vzp": {
                 "cssVariable": "--vzp-color-text-on-inverse"
+              }
+            },
+            "muted": {
+              "$value": "{color.paper.100}",
+              "$type": "color",
+              "$description": "Sekundaertext auf Dunkelgrau (Copyright, Metadaten)",
+              "$extensions": {
+                "de.vzp": {
+                  "gruppe": "Semantic · Text",
+                  "cssVariable": "--vzp-color-text-on-inverse-muted"
+                }
               }
             }
           },
@@ -1531,6 +1542,17 @@
           "$extensions": {
             "de.vzp": {
               "cssVariable": "--vzp-color-text-disabled"
+            }
+          }
+        },
+        "accent": {
+          "$value": "{color.accent.800}",
+          "$type": "color",
+          "$description": "Overlines/Kicker (8,7:1 auf Papierweiss)",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Text",
+              "cssVariable": "--vzp-color-text-accent"
             }
           }
         }
@@ -1602,7 +1624,7 @@
           }
         },
         "inverse": {
-          "$value": "{color.blue.200}",
+          "$value": "{color.blue.50}",
           "$type": "color",
           "$extensions": {
             "de.vzp": {
@@ -1656,6 +1678,28 @@
               "de.vzp": {
                 "cssVariable": "--vzp-color-border-on-accent"
               }
+            }
+          }
+        },
+        "control": {
+          "$value": "{color.neutral.500}",
+          "$type": "color",
+          "$description": "Rahmen von Eingabefeldern, Checkboxen, Radios (5,72:1, WCAG 1.4.11)",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Border",
+              "cssVariable": "--vzp-color-border-control"
+            }
+          }
+        },
+        "accent-state": {
+          "$value": "{color.accent.600}",
+          "$type": "color",
+          "$description": "Aktiv-Indikator der Navigation (4,03:1)",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Border",
+              "cssVariable": "--vzp-color-border-accent-state"
             }
           }
         }
@@ -1966,6 +2010,17 @@
             "cssVariable": "--vzp-radius-overlay"
           }
         }
+      },
+      "small": {
+        "$value": "{radius.50}",
+        "$type": "dimension",
+        "$description": "Tags, Checkbox",
+        "$extensions": {
+          "de.vzp": {
+            "gruppe": "Semantic · Radius",
+            "cssVariable": "--vzp-radius-small"
+          }
+        }
       }
     },
     "motion": {
@@ -2011,12 +2066,13 @@
               }
             }
           },
-          "line": {
-            "$value": "{line.height.600}",
-            "$type": "string",
+          "line-height": {
+            "$value": "26px",
+            "$type": "dimension",
             "$extensions": {
               "de.vzp": {
-                "cssVariable": "--vzp-typography-body-md-line"
+                "gruppe": "Semantic · Typografie",
+                "cssVariable": "--vzp-typography-body-md-line-height"
               }
             }
           }
@@ -2041,6 +2097,515 @@
             "de.vzp": {
               "cssVariable": "--vzp-typography-ui-family"
             }
+          }
+        }
+      },
+      "weight": {
+        "heading": {
+          "$value": "{font.weight.semibold}",
+          "$type": "fontWeight",
+          "$description": "Schnitt der Serif-Headlines (Display, H1-H3, Card Serif)",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-weight-heading"
+            }
+          }
+        }
+      },
+      "display": {
+        "size": {
+          "$value": "40px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-display-size"
+            }
+          }
+        },
+        "line-height": {
+          "$value": "42px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-display-line-height"
+            }
+          }
+        }
+      },
+      "h1": {
+        "size": {
+          "$value": "34px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-h1-size"
+            }
+          }
+        },
+        "line-height": {
+          "$value": "38px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-h1-line-height"
+            }
+          }
+        }
+      },
+      "h2": {
+        "size": {
+          "$value": "28px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-h2-size"
+            }
+          }
+        },
+        "line-height": {
+          "$value": "33px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-h2-line-height"
+            }
+          }
+        }
+      },
+      "h3": {
+        "size": {
+          "$value": "24px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-h3-size"
+            }
+          }
+        },
+        "line-height": {
+          "$value": "30px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-h3-line-height"
+            }
+          }
+        }
+      },
+      "card-title": {
+        "size": {
+          "$value": "24px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-card-title-size"
+            }
+          }
+        },
+        "line-height": {
+          "$value": "30px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-card-title-line-height"
+            }
+          }
+        }
+      },
+      "h4": {
+        "size": {
+          "$value": "20px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-h4-size"
+            }
+          }
+        },
+        "line-height": {
+          "$value": "26px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-h4-line-height"
+            }
+          }
+        }
+      },
+      "h5": {
+        "size": {
+          "$value": "17px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-h5-size"
+            }
+          }
+        },
+        "line-height": {
+          "$value": "24px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-h5-line-height"
+            }
+          }
+        }
+      },
+      "lead": {
+        "size": {
+          "$value": "18px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-lead-size"
+            }
+          }
+        },
+        "line-height": {
+          "$value": "28px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-lead-line-height"
+            }
+          }
+        }
+      },
+      "body-lg": {
+        "size": {
+          "$value": "17px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-body-lg-size"
+            }
+          }
+        },
+        "line-height": {
+          "$value": "28px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-body-lg-line-height"
+            }
+          }
+        }
+      },
+      "body-compact": {
+        "size": {
+          "$value": "15px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-body-compact-size"
+            }
+          }
+        },
+        "line-height": {
+          "$value": "23px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-body-compact-line-height"
+            }
+          }
+        }
+      },
+      "body-sm": {
+        "size": {
+          "$value": "14px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-body-sm-size"
+            }
+          }
+        },
+        "line-height": {
+          "$value": "22px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-body-sm-line-height"
+            }
+          }
+        }
+      },
+      "caption": {
+        "size": {
+          "$value": "13px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-caption-size"
+            }
+          }
+        },
+        "line-height": {
+          "$value": "20px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-caption-line-height"
+            }
+          }
+        }
+      },
+      "overline": {
+        "size": {
+          "$value": "12px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-overline-size"
+            }
+          }
+        },
+        "line-height": {
+          "$value": "16px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-overline-line-height"
+            }
+          }
+        }
+      },
+      "label-lg": {
+        "size": {
+          "$value": "17px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-label-lg-size"
+            }
+          }
+        },
+        "line-height": {
+          "$value": "24px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-label-lg-line-height"
+            }
+          }
+        }
+      },
+      "form-label": {
+        "size": {
+          "$value": "15px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-form-label-size"
+            }
+          }
+        },
+        "line-height": {
+          "$value": "21px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-form-label-line-height"
+            }
+          }
+        }
+      },
+      "helper-text": {
+        "size": {
+          "$value": "14px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-helper-text-size"
+            }
+          }
+        },
+        "line-height": {
+          "$value": "21px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-helper-text-line-height"
+            }
+          }
+        }
+      },
+      "quote": {
+        "size": {
+          "$value": "20px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-quote-size"
+            }
+          }
+        },
+        "line-height": {
+          "$value": "29px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-quote-line-height"
+            }
+          }
+        }
+      },
+      "quote-testimonial": {
+        "size": {
+          "$value": "20px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-quote-testimonial-size"
+            }
+          }
+        },
+        "line-height": {
+          "$value": "30px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-quote-testimonial-line-height"
+            }
+          }
+        }
+      },
+      "nav-primary": {
+        "size": {
+          "$value": "16px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-nav-primary-size"
+            }
+          }
+        },
+        "line-height": {
+          "$value": "19px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-nav-primary-line-height"
+            }
+          }
+        }
+      },
+      "button-label": {
+        "size": {
+          "$value": "16px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-button-label-size"
+            }
+          }
+        },
+        "line-height": {
+          "$value": "16px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-button-label-line-height"
+            }
+          }
+        }
+      },
+      "button-label-lg": {
+        "size": {
+          "$value": "17px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-button-label-lg-size"
+            }
+          }
+        },
+        "line-height": {
+          "$value": "17px",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Semantic · Typografie",
+              "cssVariable": "--vzp-typography-button-label-lg-line-height"
+            }
+          }
+        }
+      }
+    },
+    "border": {
+      "hairline": {
+        "$value": "{border.width.100}",
+        "$type": "dimension",
+        "$extensions": {
+          "de.vzp": {
+            "gruppe": "Semantic · Border",
+            "cssVariable": "--vzp-border-hairline"
+          }
+        }
+      },
+      "emphasis": {
+        "$value": "{border.width.150}",
+        "$type": "dimension",
+        "$description": "Secondary-Button-Rahmen",
+        "$extensions": {
+          "de.vzp": {
+            "gruppe": "Semantic · Border",
+            "cssVariable": "--vzp-border-emphasis"
+          }
+        }
+      },
+      "accent-top": {
+        "$value": "{border.width.300}",
+        "$type": "dimension",
+        "$description": "Akzentkante oben an Karten",
+        "$extensions": {
+          "de.vzp": {
+            "gruppe": "Semantic · Border",
+            "cssVariable": "--vzp-border-accent-top"
           }
         }
       }
@@ -2278,6 +2843,42 @@
             }
           }
         }
+      },
+      "min": {
+        "width": {
+          "md": {
+            "$value": "112px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Komponente · Button",
+                "cssVariable": "--vzp-button-min-width-md"
+              }
+            }
+          },
+          "lg": {
+            "$value": "128px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Komponente · Button",
+                "cssVariable": "--vzp-button-min-width-lg"
+              }
+            }
+          }
+        }
+      },
+      "border": {
+        "width": {
+          "$value": "{border.emphasis}",
+          "$type": "dimension",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Komponente · Button",
+              "cssVariable": "--vzp-button-border-width"
+            }
+          }
+        }
       }
     },
     "card": {
@@ -2315,6 +2916,17 @@
           "$extensions": {
             "de.vzp": {
               "cssVariable": "--vzp-card-border-width"
+            }
+          }
+        },
+        "accent": {
+          "$value": "{color.border.brand}",
+          "$type": "color",
+          "$description": "Akzentkante Testimonial/Ansprechpartner",
+          "$extensions": {
+            "de.vzp": {
+              "gruppe": "Komponente · Card",
+              "cssVariable": "--vzp-card-border-accent"
             }
           }
         }
@@ -2381,7 +2993,7 @@
       },
       "padding": {
         "x": {
-          "$value": "14px",
+          "$value": "{space.4}",
           "$type": "dimension",
           "$extensions": {
             "de.vzp": {
@@ -2410,7 +3022,7 @@
       },
       "border": {
         "default": {
-          "$value": "{color.border.strong}",
+          "$value": "{color.border.control}",
           "$type": "string",
           "$extensions": {
             "de.vzp": {
@@ -2419,7 +3031,7 @@
           }
         },
         "hover": {
-          "$value": "{color.neutral.400}",
+          "$value": "{color.neutral.600}",
           "$type": "string",
           "$extensions": {
             "de.vzp": {
@@ -2542,7 +3154,7 @@
             }
           },
           "color": {
-            "$value": "{color.action.accent}",
+            "$value": "{color.border.accent-state}",
             "$type": "color",
             "$extensions": {
               "de.vzp": {
@@ -2638,6 +3250,18 @@
           }
         }
       }
+    },
+    "heading": {
+      "color": {
+        "$value": "{color.text.brand}",
+        "$type": "color",
+        "$extensions": {
+          "de.vzp": {
+            "gruppe": "Komponente · Heading",
+            "cssVariable": "--vzp-heading-color"
+          }
+        }
+      }
     }
   },
   "responsive": {
@@ -2672,6 +3296,254 @@
             "$extensions": {
               "de.vzp": {
                 "cssVariable": "--vzp-spacing-page-margin"
+              }
+            }
+          }
+        }
+      },
+      "typography": {
+        "display": {
+          "size": {
+            "$value": "48px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-display-size"
+              }
+            }
+          },
+          "line-height": {
+            "$value": "50px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-display-line-height"
+              }
+            }
+          }
+        },
+        "h1": {
+          "size": {
+            "$value": "40px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-h1-size"
+              }
+            }
+          },
+          "line-height": {
+            "$value": "45px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-h1-line-height"
+              }
+            }
+          }
+        },
+        "h4": {
+          "size": {
+            "$value": "22px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-h4-size"
+              }
+            }
+          },
+          "line-height": {
+            "$value": "29px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-h4-line-height"
+              }
+            }
+          }
+        },
+        "h5": {
+          "size": {
+            "$value": "18px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-h5-size"
+              }
+            }
+          },
+          "line-height": {
+            "$value": "25px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-h5-line-height"
+              }
+            }
+          }
+        },
+        "lead": {
+          "size": {
+            "$value": "22px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-lead-size"
+              }
+            }
+          },
+          "line-height": {
+            "$value": "34px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-lead-line-height"
+              }
+            }
+          }
+        },
+        "body-lg": {
+          "size": {
+            "$value": "18px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-body-lg-size"
+              }
+            }
+          },
+          "line-height": {
+            "$value": "30px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-body-lg-line-height"
+              }
+            }
+          }
+        },
+        "quote": {
+          "size": {
+            "$value": "24px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-quote-size"
+              }
+            }
+          },
+          "line-height": {
+            "$value": "35px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-quote-line-height"
+              }
+            }
+          }
+        }
+      }
+    },
+    "64em": {
+      "typography": {
+        "display": {
+          "size": {
+            "$value": "64px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-display-size"
+              }
+            }
+          },
+          "line-height": {
+            "$value": "67px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-display-line-height"
+              }
+            }
+          }
+        },
+        "h1": {
+          "size": {
+            "$value": "48px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-h1-size"
+              }
+            }
+          },
+          "line-height": {
+            "$value": "54px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-h1-line-height"
+              }
+            }
+          }
+        },
+        "h2": {
+          "size": {
+            "$value": "36px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-h2-size"
+              }
+            }
+          },
+          "line-height": {
+            "$value": "42px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-h2-line-height"
+              }
+            }
+          }
+        },
+        "h3": {
+          "size": {
+            "$value": "28px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-h3-size"
+              }
+            }
+          },
+          "line-height": {
+            "$value": "35px",
+            "$type": "dimension",
+            "$extensions": {
+              "de.vzp": {
+                "gruppe": "Responsive · Typografie",
+                "cssVariable": "--vzp-typography-h3-line-height"
               }
             }
           }

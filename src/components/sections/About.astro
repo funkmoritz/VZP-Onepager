@@ -6,7 +6,7 @@ import portraitSchwanke from '../../assets/images/portraet-bernhard-schwanke.jpg
 import portraitUllrich from '../../assets/images/portraet-horst-ullrich.jpg';
 import { ABOUT, MANAGEMENT } from '../../data/content';
 import Button from '../Button.astro';
-import PlusIcon from '../ui/PlusIcon.astro';
+import Icon from '../ui/Icon.astro';
 import ResponsiveText from '../ui/ResponsiveText.astro';
 import RichText from '../ui/RichText.astro';
 import Section from '../ui/Section.astro';
@@ -45,7 +45,7 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
     class="vzp-about__header"
   />
 
-  <p class="vzp-about__philosophy vzp-desktop-only">{ABOUT.philosophy.desktop}</p>
+  <p class="vzp-quote vzp-about__philosophy vzp-desktop-only">{ABOUT.philosophy.desktop}</p>
 
   <div class="vzp-about__intro">
     {/* Atmosphaerisches Bild ohne zusaetzliche Information: leerer Alt-Text. */}
@@ -85,8 +85,8 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
       <ul class="vzp-stats vzp-desktop-only" role="list">
         {ABOUT.stats.map((stat) => (
           <li class="vzp-stats__item">
-            <span class="vzp-stats__value">{stat.value}</span>
-            <span class="vzp-stats__label">{stat.label}</span>
+            <span class="vzp-h2-serif vzp-stats__value">{stat.value}</span>
+            <span class="vzp-body-compact vzp-stats__label">{stat.label}</span>
           </li>
         ))}
       </ul>
@@ -96,18 +96,20 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
   <div class="vzp-about__people">
     {/* Beiraete */}
     <section class="vzp-board" aria-labelledby="beiraete-titel">
-      <h3 id="beiraete-titel" class="vzp-h4">
-        {ABOUT.board.title}
-      </h3>
-      <p class="vzp-board__text vzp-desktop-only">{ABOUT.board.text}</p>
+      <div class="vzp-board__head">
+        <h3 id="beiraete-titel" class="vzp-h4">
+          {ABOUT.board.title}
+        </h3>
+        <p class="vzp-board__text vzp-desktop-only">{ABOUT.board.text}</p>
+      </div>
       <ol class="vzp-board__list" role="list">
         {ABOUT.board.members.map((member, index) => (
           <li class="vzp-board__member">
             <span class="vzp-board__num vzp-overline" aria-hidden="true">
               {String(index + 1).padStart(2, '0')}
             </span>
-            <span class="vzp-board__name">{member.name}</span>
-            <span class="vzp-board__company">{member.company}</span>
+            <span class="vzp-label-lg-strong vzp-board__name">{member.name}</span>
+            <span class="vzp-body-compact vzp-board__company">{member.company}</span>
           </li>
         ))}
       </ol>
@@ -115,7 +117,7 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
 
     {/* Geschaeftsfuehrung */}
     <section class="vzp-management" aria-labelledby="geschaeftsfuehrung-titel">
-      <h3 id="geschaeftsfuehrung-titel" class="vzp-h3-serif vzp-management__title">
+      <h3 id="geschaeftsfuehrung-titel" class="vzp-h2-serif vzp-management__title">
         {ABOUT.managementTitle}
       </h3>
 
@@ -142,14 +144,14 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
                 )}
 
                 <div class="vzp-manager__identity">
-                  <h4 class="vzp-manager__name">{manager.name}</h4>
+                  <h4 class="vzp-h4 vzp-manager__name">{manager.name}</h4>
                   <p class="vzp-manager__role">
                     {manager.role} · {manager.since}
                   </p>
                 </div>
 
                 <div class="vzp-manager__actions">
-                  <a class="vzp-manager__phone vzp-desktop-only" href={manager.phoneHref}>
+                  <a class="vzp-link vzp-manager__phone vzp-desktop-only" href={manager.phoneHref}>
                     {manager.phone}
                   </a>
                   <Button
@@ -173,7 +175,7 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
                     <span>
                       Kurzvita<span class="sr-only"> {manager.name}</span>
                     </span>
-                    <PlusIcon />
+                    <Icon name="caret-down" size={20} />
                   </button>
                 </div>
               </div>
@@ -222,13 +224,16 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
 </Section>
 
 <style>
+  /*
+   * Figma "Ueber uns": Philosophie als Zitat, Bild + Text mit Kennzahlen,
+   * Beiraete als nummerierte Personen-Kacheln, Geschaeftsfuehrung als
+   * Zeilenliste mit aufklappbarer Kurzvita. Mobil steht die
+   * Geschaeftsfuehrung vor den Beiraeten.
+   */
   .vzp-about__philosophy {
     margin-block-start: var(--vzp-space-12);
     padding-inline-start: var(--vzp-space-6);
-    border-inline-start: var(--vzp-border-width-300) solid var(--vzp-color-action-accent);
-    font-family: var(--vzp-typography-heading-family);
-    font-size: var(--vzp-font-size-600);
-    line-height: var(--vzp-line-height-400);
+    border-inline-start: var(--vzp-border-accent-top) solid var(--vzp-color-action-accent);
     color: var(--vzp-color-text-primary);
   }
 
@@ -255,40 +260,38 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
     display: flex;
     flex-direction: column;
     gap: var(--vzp-spacing-stack-paragraph);
-    font-size: var(--vzp-font-size-450);
-    line-height: var(--vzp-line-height-700);
+    font-size: var(--vzp-typography-body-lg-size);
+    line-height: var(--vzp-typography-body-lg-line-height);
     color: var(--vzp-color-text-primary);
   }
 
+  /* Kennzahlen: weisse Flaeche, Haarlinien, Wert H2 Serif. */
   .vzp-stats {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin: var(--vzp-space-4) 0 0;
     padding: 0;
     list-style: none;
-    border: var(--vzp-border-width-100) solid var(--vzp-color-border-default);
+    border: var(--vzp-border-hairline) solid var(--vzp-color-border-default);
+    background-color: var(--vzp-color-surface-default);
   }
 
   .vzp-stats__item {
     display: flex;
     flex-direction: column;
+    gap: var(--vzp-space-1);
     padding: var(--vzp-space-5) var(--vzp-space-6);
   }
 
   .vzp-stats__item + .vzp-stats__item {
-    border-inline-start: var(--vzp-border-width-100) solid var(--vzp-color-border-default);
+    border-inline-start: var(--vzp-border-hairline) solid var(--vzp-color-border-default);
   }
 
   .vzp-stats__value {
-    font-family: var(--vzp-typography-heading-family);
-    font-size: var(--vzp-font-size-900);
-    line-height: var(--vzp-line-height-200);
-    color: var(--vzp-color-text-brand);
     font-variant-numeric: tabular-nums;
   }
 
   .vzp-stats__label {
-    font-size: var(--vzp-font-size-300);
     color: var(--vzp-color-text-secondary);
   }
 
@@ -296,8 +299,8 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
   .vzp-about__people {
     display: flex;
     flex-direction: column;
-    gap: var(--vzp-space-5);
-    margin-block-start: var(--vzp-space-6);
+    gap: var(--vzp-space-10);
+    margin-block-start: var(--vzp-space-10);
   }
 
   .vzp-management {
@@ -306,60 +309,48 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
 
   /* --- Beiraete --------------------------------------------------------- */
   .vzp-board {
-    padding: var(--vzp-space-5);
-    border: var(--vzp-border-width-100) solid var(--vzp-color-border-default);
-    background-color: var(--vzp-color-surface-default);
+    display: flex;
+    flex-direction: column;
+    gap: var(--vzp-space-6);
+    padding-block-start: var(--vzp-space-6);
+    border-block-start: var(--vzp-border-accent-top) solid var(--vzp-color-border-brand);
   }
 
-  .vzp-board .vzp-h4 {
-    font-size: var(--vzp-font-size-500);
+  .vzp-board__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vzp-space-2);
   }
 
   .vzp-board__text {
-    margin-block-start: var(--vzp-space-2);
     color: var(--vzp-color-text-secondary);
   }
 
+  /* Raster mit 1-px-Fugen in Rahmenfarbe. */
   .vzp-board__list {
     display: grid;
-    gap: var(--vzp-space-4);
-    margin: var(--vzp-space-4) 0 0;
+    gap: var(--vzp-border-hairline);
+    margin: 0;
     padding: 0;
     list-style: none;
+    border: var(--vzp-border-hairline) solid var(--vzp-color-border-default);
+    background-color: var(--vzp-color-border-default);
   }
 
+  /* Person-Kachel: Padding 24, Abstand 8 - Nummer, Name, Unternehmen. */
   .vzp-board__member {
-    position: relative;
     display: flex;
     flex-direction: column;
-    padding-inline-start: var(--vzp-space-4);
-  }
-
-  /* Mobil: blaue Quadrat-Marke statt Nummer (Entwurf 1b). */
-  .vzp-board__member::before {
-    content: '';
-    position: absolute;
-    inset-block-start: 0.55em;
-    inset-inline-start: 0;
-    inline-size: 0.375rem;
-    block-size: 0.375rem;
-    background-color: var(--vzp-color-border-brand);
-  }
-
-  .vzp-board__num {
-    display: none;
+    gap: var(--vzp-space-2);
+    padding: var(--vzp-space-6);
+    background-color: var(--vzp-color-surface-default);
   }
 
   .vzp-board__name {
-    font-size: var(--vzp-font-size-400);
-    font-weight: var(--vzp-font-weight-semibold);
-    line-height: var(--vzp-line-height-400);
     color: var(--vzp-color-text-primary);
   }
 
   .vzp-board__company {
-    font-size: var(--vzp-font-size-400);
-    line-height: var(--vzp-line-height-400);
     color: var(--vzp-color-text-secondary);
   }
 
@@ -373,12 +364,12 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
     margin: 0;
     padding: 0;
     list-style: none;
-    border: var(--vzp-border-width-100) solid var(--vzp-color-border-default);
+    border: var(--vzp-border-hairline) solid var(--vzp-color-border-default);
     background-color: var(--vzp-color-surface-default);
   }
 
   .vzp-manager + .vzp-manager {
-    border-block-start: var(--vzp-border-width-100) solid var(--vzp-color-border-default);
+    border-block-start: var(--vzp-border-hairline) solid var(--vzp-color-border-default);
   }
 
   .vzp-manager__row {
@@ -386,7 +377,7 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
     grid-template-columns: auto minmax(0, 1fr);
     gap: var(--vzp-space-4);
     align-items: center;
-    padding: var(--vzp-space-4) var(--vzp-space-4) 0;
+    padding: var(--vzp-space-4) var(--vzp-space-4) var(--vzp-space-2);
   }
 
   .vzp-manager__photo {
@@ -395,20 +386,17 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
     block-size: 4.5rem;
     object-fit: cover;
     object-position: top;
-    border: var(--vzp-border-width-100) solid var(--vzp-color-border-subtle);
+    border: var(--vzp-border-hairline) solid var(--vzp-color-border-subtle);
   }
 
   .vzp-manager__name {
-    font-family: var(--vzp-typography-ui-family);
-    font-size: var(--vzp-font-size-500);
-    font-weight: var(--vzp-font-weight-semibold);
-    line-height: var(--vzp-line-height-300);
     color: var(--vzp-color-text-primary);
   }
 
   .vzp-manager__role {
     margin-block-start: var(--vzp-space-1);
-    font-size: var(--vzp-font-size-300);
+    font-size: var(--vzp-typography-body-compact-size);
+    line-height: var(--vzp-typography-body-compact-line-height);
     color: var(--vzp-color-text-secondary);
   }
 
@@ -419,38 +407,26 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
     gap: var(--vzp-space-3);
   }
 
-  .vzp-manager__phone {
-    font-size: var(--vzp-font-size-300);
-    font-weight: var(--vzp-font-weight-semibold);
-    color: var(--vzp-color-link-default);
-    text-decoration: none;
-  }
-
-  .vzp-manager__phone:hover {
-    color: var(--vzp-color-link-hover);
-    text-decoration: underline;
-  }
-
   .vzp-manager__phone-button,
   .vzp-manager__mail-button {
     inline-size: 100%;
   }
 
-  /* Kurzvita-Umschalter: mobil volle Zeile mit Plus rechts. */
+  /* Kurzvita-Umschalter: mobil als Textschaltflaeche mit Pfeil (Figma). */
   .vzp-manager__vita-toggle {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--vzp-space-3);
+    align-self: flex-start;
+    gap: var(--vzp-space-2);
     min-block-size: var(--vzp-size-touch-min);
-    margin-block-end: var(--vzp-space-1);
-    padding-inline: var(--vzp-space-1);
-    border: 0;
-    border-block-start: var(--vzp-border-width-100) solid var(--vzp-color-border-default);
+    padding-inline: var(--vzp-space-5);
+    border: var(--vzp-button-border-width) solid transparent;
+    border-radius: var(--vzp-button-radius);
     background: transparent;
     color: var(--vzp-color-action-primary);
-    font-size: var(--vzp-font-size-300);
-    font-weight: var(--vzp-font-weight-semibold);
+    font-size: var(--vzp-typography-button-label-size);
+    font-weight: var(--vzp-button-label-weight);
+    line-height: var(--vzp-typography-button-label-line-height);
     cursor: pointer;
     transition: background-color var(--vzp-motion-state-change) var(--vzp-easing-standard);
   }
@@ -463,10 +439,10 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
     display: grid;
     gap: var(--vzp-space-6);
     padding: var(--vzp-space-5) var(--vzp-space-4);
-    border-block-start: var(--vzp-border-width-100) solid var(--vzp-color-border-default);
+    border-block-start: var(--vzp-border-hairline) solid var(--vzp-color-border-default);
     background-color: var(--vzp-color-background-default);
-    font-size: var(--vzp-font-size-300);
-    line-height: var(--vzp-line-height-600);
+    font-size: var(--vzp-typography-body-compact-size);
+    line-height: var(--vzp-typography-body-compact-line-height);
   }
 
   .vzp-manager__vita-text {
@@ -477,7 +453,7 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
 
   .vzp-manager__vita-heading {
     font-family: var(--vzp-typography-ui-family);
-    font-size: var(--vzp-font-size-300);
+    font-size: var(--vzp-typography-body-compact-size);
     font-weight: var(--vzp-font-weight-semibold);
     color: var(--vzp-color-text-primary);
   }
@@ -502,7 +478,7 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
     inset-inline-start: 0;
     inline-size: 0.375rem;
     block-size: 0.375rem;
-    background-color: var(--vzp-color-border-brand);
+    background-color: var(--vzp-color-text-brand);
   }
 
   .vzp-manager__vita-figure {
@@ -512,7 +488,7 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
   .vzp-manager__vita-question {
     margin-block-end: var(--vzp-space-3);
     font-family: var(--vzp-typography-ui-family);
-    font-size: var(--vzp-font-size-300);
+    font-size: var(--vzp-typography-body-compact-size);
     font-weight: var(--vzp-font-weight-semibold);
     color: var(--vzp-color-text-secondary);
   }
@@ -520,17 +496,22 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
   .vzp-manager__vita-quote {
     margin: 0;
     padding-inline-start: var(--vzp-space-5);
-    border-inline-start: var(--vzp-border-width-300) solid var(--vzp-color-action-accent);
+    border-inline-start: var(--vzp-border-accent-top) solid var(--vzp-color-action-accent);
     font-family: var(--vzp-typography-heading-family);
-    font-size: var(--vzp-font-size-400);
-    line-height: var(--vzp-line-height-600);
+    font-size: var(--vzp-typography-quote-testimonial-size);
+    line-height: var(--vzp-typography-quote-testimonial-line-height);
   }
 
   @media (min-width: 48em) {
     .vzp-about__intro {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 552fr) minmax(0, 568fr);
       gap: var(--vzp-space-16);
-      margin-block-start: var(--vzp-space-12);
+      align-items: start;
+      margin-block-start: var(--vzp-space-10);
+    }
+
+    .vzp-about__media {
+      aspect-ratio: 552 / 485;
     }
 
     .vzp-about__people {
@@ -542,51 +523,15 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
       order: 0;
     }
 
-    /* Beiraete: Raster 3 x 2 mit Haarlinien und Nummern. */
     .vzp-board {
-      padding: var(--vzp-space-8) 0 0;
-      border: 0;
-      border-block-start: var(--vzp-border-width-300) solid var(--vzp-color-border-brand);
-      background-color: transparent;
-    }
-
-    .vzp-board .vzp-h4 {
-      font-size: var(--vzp-font-size-600);
+      padding-block-start: var(--vzp-space-8);
     }
 
     .vzp-board__list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--vzp-border-width-100);
-      margin-block-start: var(--vzp-space-6);
-      border: var(--vzp-border-width-100) solid var(--vzp-color-border-default);
-      background-color: var(--vzp-color-border-default);
     }
 
-    .vzp-board__member {
-      padding: var(--vzp-space-6);
-      background-color: var(--vzp-color-surface-default);
-    }
-
-    .vzp-board__member::before {
-      display: none;
-    }
-
-    .vzp-board__num {
-      display: block;
-      margin-block-end: var(--vzp-space-1);
-      font-size: 0.6875rem;
-    }
-
-    .vzp-board__name {
-      font-size: var(--vzp-font-size-450);
-    }
-
-    .vzp-board__company {
-      margin-block-start: var(--vzp-space-2);
-      font-size: var(--vzp-font-size-300);
-    }
-
-    /* Geschaeftsfuehrung: eine Tabelle aus Zeilen, Vita klappt darunter auf. */
+    /* Geschaeftsfuehrung: Zeilen, Vita klappt darunter auf. */
     .vzp-management__title {
       display: block;
       margin-block-end: var(--vzp-space-10);
@@ -603,12 +548,9 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
       block-size: 6rem;
     }
 
-    .vzp-manager__name {
-      font-size: var(--vzp-font-size-700);
-    }
-
     .vzp-manager__role {
-      font-size: var(--vzp-font-size-450);
+      font-size: var(--vzp-typography-body-lg-size);
+      line-height: var(--vzp-typography-body-lg-line-height);
     }
 
     .vzp-manager__actions {
@@ -618,27 +560,29 @@ const [mobileAvif, mobileWebp, desktopAvif, desktopWebp, fallback] = await Promi
       gap: var(--vzp-space-3);
     }
 
+    /* Telefon als Link, 32 px bis zu den Buttons (12 px untereinander). */
     .vzp-manager__phone {
       margin-inline-end: var(--vzp-space-5);
+      white-space: nowrap;
     }
 
     .vzp-manager__mail-button {
       inline-size: auto;
     }
 
-    /* Desktop: Kurzvita als Outline-Button (Secondary, md). */
+    /* Desktop: Kurzvita als Secondary-Button (md) mit Pfeil. */
     .vzp-manager__vita-toggle {
+      align-self: auto;
       justify-content: center;
-      margin: 0;
-      min-block-size: var(--vzp-button-height-md);
-      padding-inline: var(--vzp-space-4);
-      border: var(--vzp-border-width-100) solid var(--vzp-button-secondary-border);
-      border-radius: var(--vzp-button-radius);
-      font-size: var(--vzp-button-label-size);
+      min-inline-size: var(--vzp-button-min-width-md);
+      padding-inline: var(--vzp-button-padding-x-md) var(--vzp-space-4);
+      border-color: var(--vzp-button-secondary-border);
     }
 
     .vzp-manager__vita {
       padding: var(--vzp-space-8) var(--vzp-space-6);
+      font-size: var(--vzp-typography-body-md-size);
+      line-height: var(--vzp-typography-body-md-line-height);
     }
 
     .vzp-manager__vita.has-quote {

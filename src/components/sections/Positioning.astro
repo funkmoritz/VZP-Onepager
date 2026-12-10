@@ -9,7 +9,7 @@ import Section from '../ui/Section.astro';
 
 <Section tone="accent" spacing="band" labelledby="zielgruppen-titel">
   <div class="vzp-positioning">
-    <p class="vzp-positioning__statement">
+    <p class="vzp-h3-serif vzp-positioning__statement">
       <ResponsiveText text={POSITIONING.statement} />
     </p>
 
@@ -29,15 +29,13 @@ import Section from '../ui/Section.astro';
 </Section>
 
 <style>
+  /* Figma "Positionierung": Statement H3 Serif links, Zielgruppen rechts. */
   .vzp-positioning {
     display: grid;
     gap: var(--vzp-space-6);
   }
 
   .vzp-positioning__statement {
-    font-family: var(--vzp-typography-heading-family);
-    font-size: var(--vzp-font-size-600);
-    line-height: var(--vzp-line-height-400);
     color: var(--vzp-color-text-primary);
     text-wrap: pretty;
   }
@@ -51,27 +49,18 @@ import Section from '../ui/Section.astro';
     list-style: none;
   }
 
-  /* Tag (statisch): Papierweiss auf Hellblau, Kante border/on-accent. */
+  /* Tag (statisch): 28 px hoch, Kante border/on-accent auf dem Band, Body/Small. */
   .vzp-tag {
     display: inline-flex;
     align-items: center;
-    min-block-size: 2.375rem;
-    padding: var(--vzp-space-1) var(--vzp-space-3);
-    border: var(--vzp-border-width-100) solid var(--vzp-color-border-on-accent);
-    background-color: var(--vzp-color-background-default);
+    min-block-size: 1.75rem;
+    padding-inline: 0.625rem;
+    border: var(--vzp-border-hairline) solid var(--vzp-color-border-on-accent);
+    border-radius: var(--vzp-radius-small);
+    background-color: var(--vzp-color-background-accent);
     color: var(--vzp-color-text-primary);
-    font-size: var(--vzp-font-size-300);
-    line-height: var(--vzp-line-height-300);
-  }
-
-  @media (min-width: 48em) {
-    .vzp-positioning__statement {
-      font-size: var(--vzp-font-size-700);
-    }
-
-    .vzp-tag {
-      padding-inline: var(--vzp-space-4);
-    }
+    font-size: var(--vzp-typography-body-sm-size);
+    line-height: var(--vzp-typography-body-sm-line-height);
   }
 
   @media (min-width: 64em) {
@@ -79,11 +68,6 @@ import Section from '../ui/Section.astro';
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--vzp-space-16);
       align-items: start;
-    }
-
-    .vzp-positioning__statement {
-      font-size: var(--vzp-font-size-800);
-      line-height: var(--vzp-line-height-400);
     }
   }
 </style>

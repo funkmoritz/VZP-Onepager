@@ -5,7 +5,7 @@
  * Nicht von Hand bearbeiten - Aenderungen gehen in die JSON und dann:
  *   npm run tokens
  *
- * VZP Design System · Design Tokens v1.0 — abgeglichen mit Figma "VZP Design System 1.0 – Website Relaunch" (Akzent A). Markenfarben: #333333 #686663 #007FB3 #00AAAD #DAF2F7
+ * VZP Design System · Design Tokens v1.0 — abgeglichen mit Figma "VZP Design System 1.0 – Website Relaunch" (Akzent A, Stand Dezember 2026). Markenfarben: #333333 #686663 #007FB3 #00AAAD #DAF2F7
  */
 
 :root {
@@ -144,7 +144,7 @@
   --vzp-measure-body: 66ch;
   --vzp-measure-lead: 56ch;
 
-  /* Semantics (62) */
+  /* Semantics (113) */
   --vzp-color-background-default: var(--vzp-color-paper-50);
   --vzp-color-background-accent: var(--vzp-color-paper-100);
   --vzp-color-background-inverse: var(--vzp-color-neutral-800);
@@ -153,9 +153,11 @@
   --vzp-color-text-primary: var(--vzp-color-neutral-800);
   --vzp-color-text-secondary: var(--vzp-color-neutral-500);
   --vzp-color-text-brand: var(--vzp-color-blue-500);
-  --vzp-color-text-on-inverse: var(--vzp-color-paper-100);
+  --vzp-color-text-on-inverse: var(--vzp-color-paper-50);
+  --vzp-color-text-on-inverse-muted: var(--vzp-color-paper-100);
   --vzp-color-text-on-action: var(--vzp-color-white);
   --vzp-color-text-disabled: var(--vzp-color-neutral-400);
+  --vzp-color-text-accent: var(--vzp-color-accent-800);
   --vzp-color-action-primary: var(--vzp-color-blue-600);
   --vzp-color-action-primary-hover: var(--vzp-color-blue-700);
   --vzp-color-action-primary-active: var(--vzp-color-blue-800);
@@ -163,12 +165,14 @@
   --vzp-color-action-accent-hover: var(--vzp-color-accent-800);
   --vzp-color-link-default: var(--vzp-color-blue-600);
   --vzp-color-link-hover: var(--vzp-color-neutral-800);
-  --vzp-color-link-inverse: var(--vzp-color-blue-200);
+  --vzp-color-link-inverse: var(--vzp-color-blue-50);
   --vzp-color-border-subtle: var(--vzp-color-neutral-100);
   --vzp-color-border-default: var(--vzp-color-neutral-200);
   --vzp-color-border-strong: var(--vzp-color-neutral-300);
   --vzp-color-border-brand: var(--vzp-color-blue-500);
   --vzp-color-border-on-accent: var(--vzp-color-paper-300);
+  --vzp-color-border-control: var(--vzp-color-neutral-500);
+  --vzp-color-border-accent-state: var(--vzp-color-accent-600);
   --vzp-color-focus-ring: var(--vzp-color-blue-700);
   --vzp-color-focus-ring-inverse: var(--vzp-color-blue-200);
   --vzp-color-disabled-surface: var(--vzp-color-neutral-100);
@@ -200,15 +204,62 @@
   --vzp-radius-interactive: var(--vzp-radius-100);
   --vzp-radius-surface: var(--vzp-radius-100);
   --vzp-radius-overlay: var(--vzp-radius-200);
+  --vzp-radius-small: var(--vzp-radius-50);
   --vzp-motion-state-change: var(--vzp-duration-fast);
   --vzp-motion-disclosure: var(--vzp-duration-base);
   --vzp-motion-overlay: var(--vzp-duration-slow);
   --vzp-typography-body-md-size: var(--vzp-font-size-400);
-  --vzp-typography-body-md-line: var(--vzp-line-height-600);
+  --vzp-typography-body-md-line-height: 26px;
   --vzp-typography-heading-family: var(--vzp-font-family-serif);
   --vzp-typography-ui-family: var(--vzp-font-family-sans);
+  --vzp-typography-weight-heading: var(--vzp-font-weight-semibold);
+  --vzp-typography-display-size: 40px;
+  --vzp-typography-display-line-height: 42px;
+  --vzp-typography-h1-size: 34px;
+  --vzp-typography-h1-line-height: 38px;
+  --vzp-typography-h2-size: 28px;
+  --vzp-typography-h2-line-height: 33px;
+  --vzp-typography-h3-size: 24px;
+  --vzp-typography-h3-line-height: 30px;
+  --vzp-typography-card-title-size: 24px;
+  --vzp-typography-card-title-line-height: 30px;
+  --vzp-typography-h4-size: 20px;
+  --vzp-typography-h4-line-height: 26px;
+  --vzp-typography-h5-size: 17px;
+  --vzp-typography-h5-line-height: 24px;
+  --vzp-typography-lead-size: 18px;
+  --vzp-typography-lead-line-height: 28px;
+  --vzp-typography-body-lg-size: 17px;
+  --vzp-typography-body-lg-line-height: 28px;
+  --vzp-typography-body-compact-size: 15px;
+  --vzp-typography-body-compact-line-height: 23px;
+  --vzp-typography-body-sm-size: 14px;
+  --vzp-typography-body-sm-line-height: 22px;
+  --vzp-typography-caption-size: 13px;
+  --vzp-typography-caption-line-height: 20px;
+  --vzp-typography-overline-size: 12px;
+  --vzp-typography-overline-line-height: 16px;
+  --vzp-typography-label-lg-size: 17px;
+  --vzp-typography-label-lg-line-height: 24px;
+  --vzp-typography-form-label-size: 15px;
+  --vzp-typography-form-label-line-height: 21px;
+  --vzp-typography-helper-text-size: 14px;
+  --vzp-typography-helper-text-line-height: 21px;
+  --vzp-typography-quote-size: 20px;
+  --vzp-typography-quote-line-height: 29px;
+  --vzp-typography-quote-testimonial-size: 20px;
+  --vzp-typography-quote-testimonial-line-height: 30px;
+  --vzp-typography-nav-primary-size: 16px;
+  --vzp-typography-nav-primary-line-height: 19px;
+  --vzp-typography-button-label-size: 16px;
+  --vzp-typography-button-label-line-height: 16px;
+  --vzp-typography-button-label-lg-size: 17px;
+  --vzp-typography-button-label-lg-line-height: 17px;
+  --vzp-border-hairline: var(--vzp-border-width-100);
+  --vzp-border-emphasis: var(--vzp-border-width-150);
+  --vzp-border-accent-top: var(--vzp-border-width-300);
 
-  /* Komponenten (58) */
+  /* Komponenten (63) */
   --vzp-button-radius: var(--vzp-radius-interactive);
   --vzp-button-label-size: var(--vzp-font-size-400);
   --vzp-button-label-weight: var(--vzp-font-weight-semibold);
@@ -232,21 +283,25 @@
   --vzp-button-destructive-foreground: var(--vzp-color-feedback-error);
   --vzp-button-disabled-background: var(--vzp-color-disabled-surface);
   --vzp-button-disabled-foreground: var(--vzp-color-text-disabled);
+  --vzp-button-min-width-md: 112px;
+  --vzp-button-min-width-lg: 128px;
+  --vzp-button-border-width: var(--vzp-border-emphasis);
   --vzp-card-background: var(--vzp-color-surface-default);
   --vzp-card-border-color: var(--vzp-color-border-default);
   --vzp-card-border-color-hover: var(--vzp-color-border-brand);
   --vzp-card-border-width: var(--vzp-border-width-100);
+  --vzp-card-border-accent: var(--vzp-color-border-brand);
   --vzp-card-radius: var(--vzp-radius-surface);
   --vzp-card-padding: var(--vzp-spacing-component-lg);
   --vzp-card-padding-desktop: var(--vzp-spacing-component-xl);
   --vzp-card-shadow-hover: var(--vzp-shadow-raised);
   --vzp-card-title-color: var(--vzp-color-text-primary);
   --vzp-input-height: var(--vzp-size-touch-comfortable);
-  --vzp-input-padding-x: 14px;
+  --vzp-input-padding-x: var(--vzp-space-4);
   --vzp-input-radius: var(--vzp-radius-interactive);
   --vzp-input-background: var(--vzp-color-surface-default);
-  --vzp-input-border-default: var(--vzp-color-border-strong);
-  --vzp-input-border-hover: var(--vzp-color-neutral-400);
+  --vzp-input-border-default: var(--vzp-color-border-control);
+  --vzp-input-border-hover: var(--vzp-color-neutral-600);
   --vzp-input-border-focus: var(--vzp-color-action-primary);
   --vzp-input-border-error: var(--vzp-color-feedback-error);
   --vzp-input-border-success: var(--vzp-color-feedback-success);
@@ -258,7 +313,7 @@
   --vzp-header-height: 88px;
   --vzp-header-height-mobile: 64px;
   --vzp-nav-item-underline-width: var(--vzp-border-width-300);
-  --vzp-nav-item-underline-color: var(--vzp-color-action-accent);
+  --vzp-nav-item-underline-color: var(--vzp-color-border-accent-state);
   --vzp-table-header-background: var(--vzp-color-background-accent);
   --vzp-table-row-height: 56px;
   --vzp-modal-max-width: 640px;
@@ -267,6 +322,7 @@
   --vzp-tooltip-max-width: 280px;
   --vzp-tooltip-background: var(--vzp-color-background-inverse);
   --vzp-tooltip-foreground: var(--vzp-color-text-on-inverse);
+  --vzp-heading-color: var(--vzp-color-text-brand);
 }
 
 /* Overrides ab 48em */
@@ -275,6 +331,34 @@
     --vzp-spacing-grid-gutter: var(--vzp-space-6);
     --vzp-spacing-section-y: var(--vzp-space-24);
     --vzp-spacing-page-margin: var(--vzp-space-8);
+    --vzp-typography-display-size: 48px;
+    --vzp-typography-display-line-height: 50px;
+    --vzp-typography-h1-size: 40px;
+    --vzp-typography-h1-line-height: 45px;
+    --vzp-typography-h4-size: 22px;
+    --vzp-typography-h4-line-height: 29px;
+    --vzp-typography-h5-size: 18px;
+    --vzp-typography-h5-line-height: 25px;
+    --vzp-typography-lead-size: 22px;
+    --vzp-typography-lead-line-height: 34px;
+    --vzp-typography-body-lg-size: 18px;
+    --vzp-typography-body-lg-line-height: 30px;
+    --vzp-typography-quote-size: 24px;
+    --vzp-typography-quote-line-height: 35px;
+  }
+}
+
+/* Overrides ab 64em */
+@media (min-width: 64em) {
+  :root {
+    --vzp-typography-display-size: 64px;
+    --vzp-typography-display-line-height: 67px;
+    --vzp-typography-h1-size: 48px;
+    --vzp-typography-h1-line-height: 54px;
+    --vzp-typography-h2-size: 36px;
+    --vzp-typography-h2-line-height: 42px;
+    --vzp-typography-h3-size: 28px;
+    --vzp-typography-h3-line-height: 35px;
   }
 }
 
@@ -425,8 +509,10 @@
   --color-text-secondary: var(--vzp-color-text-secondary);
   --color-text-brand: var(--vzp-color-text-brand);
   --color-text-on-inverse: var(--vzp-color-text-on-inverse);
+  --color-text-on-inverse-muted: var(--vzp-color-text-on-inverse-muted);
   --color-text-on-action: var(--vzp-color-text-on-action);
   --color-text-disabled: var(--vzp-color-text-disabled);
+  --color-text-accent: var(--vzp-color-text-accent);
   --color-action-primary: var(--vzp-color-action-primary);
   --color-action-primary-hover: var(--vzp-color-action-primary-hover);
   --color-action-primary-active: var(--vzp-color-action-primary-active);
@@ -440,6 +526,8 @@
   --color-border-strong: var(--vzp-color-border-strong);
   --color-border-brand: var(--vzp-color-border-brand);
   --color-border-on-accent: var(--vzp-color-border-on-accent);
+  --color-border-control: var(--vzp-color-border-control);
+  --color-border-accent-state: var(--vzp-color-border-accent-state);
   --color-focus-ring: var(--vzp-color-focus-ring);
   --color-focus-ring-inverse: var(--vzp-color-focus-ring-inverse);
   --color-disabled-surface: var(--vzp-color-disabled-surface);
@@ -471,4 +559,5 @@
   --radius-interactive: var(--vzp-radius-interactive);
   --radius-surface: var(--vzp-radius-surface);
   --radius-overlay: var(--vzp-radius-overlay);
+  --radius-small: var(--vzp-radius-small);
 }

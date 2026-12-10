@@ -19,7 +19,7 @@ const logos: Record<string, ImageMetadata> = {
 
 <Section id="referenzen" labelledby="referenzen-titel" tone="surface">
   <SectionHeader id="referenzen-titel" overline={REFERENCES.overline} title={REFERENCES.title}>
-    <p class="vzp-references__lead vzp-desktop-only">{REFERENCES.lead}</p>
+    <p class="vzp-desktop-only">{REFERENCES.lead}</p>
   </SectionHeader>
 
   <ul class="vzp-references" role="list">
@@ -41,7 +41,7 @@ const logos: Record<string, ImageMetadata> = {
               loading="lazy"
               class="vzp-reference__logo"
             />
-            <span class="vzp-reference__company">{item.company}</span>
+            <span class="vzp-label-lg-strong">{item.company}</span>
           </figcaption>
         </figure>
       </li>
@@ -50,15 +50,15 @@ const logos: Record<string, ImageMetadata> = {
 </Section>
 
 <style>
-  .vzp-references__lead {
-    font-size: var(--vzp-font-size-300);
-    color: var(--vzp-color-text-secondary);
-  }
-
+  /*
+   * Figma "Referenzen": weisse Card mit 3-px-Akzentkante oben, Zitat
+   * Quote/Testimonial (EB Garamond 20/30), Quelle unter einer Haarlinie:
+   * Logo 160 x 42 und Firmenname Label/Large Strong.
+   */
   .vzp-references {
     display: grid;
     gap: var(--vzp-space-4);
-    margin: var(--vzp-space-6) 0 0;
+    margin: var(--vzp-space-10) 0 0;
     padding: 0;
     list-style: none;
   }
@@ -70,21 +70,22 @@ const logos: Record<string, ImageMetadata> = {
   .vzp-reference__figure {
     display: flex;
     flex-direction: column;
+    gap: var(--vzp-space-8);
     inline-size: 100%;
     margin: 0;
-    padding: var(--vzp-space-6) var(--vzp-space-5) var(--vzp-space-5);
-    border: var(--vzp-border-width-100) solid var(--vzp-color-border-default);
-    border-block-start: var(--vzp-border-width-300) solid var(--vzp-color-border-brand);
-    background-color: var(--vzp-color-background-default);
+    padding: var(--vzp-card-padding);
+    border: var(--vzp-card-border-width) solid var(--vzp-card-border-color);
+    border-block-start: var(--vzp-border-accent-top) solid var(--vzp-card-border-accent);
+    border-radius: var(--vzp-card-radius);
+    background-color: var(--vzp-card-background);
   }
 
-  /* Die Originalzitate sind lang - eine Stufe kleiner als im Entwurf, damit
-     sie als Block lesbar bleiben. */
   .vzp-reference__quote {
-    margin: 0 0 var(--vzp-space-5);
+    margin: 0;
     font-family: var(--vzp-typography-heading-family);
-    font-size: var(--vzp-font-size-400);
-    line-height: var(--vzp-line-height-600);
+    font-size: var(--vzp-typography-quote-testimonial-size);
+    font-weight: var(--vzp-font-weight-regular);
+    line-height: var(--vzp-typography-quote-testimonial-line-height);
     color: var(--vzp-color-text-primary);
     text-wrap: pretty;
   }
@@ -94,54 +95,29 @@ const logos: Record<string, ImageMetadata> = {
     gap: var(--vzp-space-5);
     align-items: center;
     margin-block-start: auto;
-    padding-block-start: var(--vzp-space-5);
-    border-block-start: var(--vzp-border-width-100) solid var(--vzp-color-border-default);
+    padding-block-start: var(--vzp-space-6);
+    border-block-start: var(--vzp-border-hairline) solid var(--vzp-color-border-default);
+    color: var(--vzp-color-text-primary);
   }
 
+  /* Logo-Feld 160 x 42, Logo darin eingepasst. */
   .vzp-reference__logo {
     flex-shrink: 0;
     display: block;
-    inline-size: auto;
-    block-size: 2.25rem;
-    max-inline-size: 10rem;
+    inline-size: 10rem;
+    block-size: 2.625rem;
     object-fit: contain;
-    object-position: left center;
-  }
-
-  .vzp-reference__company {
-    font-size: var(--vzp-font-size-300);
-    font-weight: var(--vzp-font-weight-semibold);
-    line-height: var(--vzp-line-height-400);
-    color: var(--vzp-color-text-primary);
   }
 
   @media (min-width: 48em) {
     .vzp-references {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--vzp-space-8);
+      gap: var(--vzp-spacing-grid-gutter);
       margin-block-start: var(--vzp-space-16);
     }
 
     .vzp-reference__figure {
-      padding: var(--vzp-space-10);
-    }
-
-    .vzp-reference__quote {
-      margin-block-end: var(--vzp-space-8);
-      font-size: var(--vzp-font-size-450);
-      line-height: var(--vzp-line-height-600);
-    }
-
-    .vzp-reference__source {
-      padding-block-start: var(--vzp-space-6);
-    }
-
-    .vzp-reference__logo {
-      block-size: 2.625rem;
-    }
-
-    .vzp-reference__company {
-      font-size: var(--vzp-font-size-450);
+      padding: var(--vzp-card-padding-desktop);
     }
   }
 </style>
