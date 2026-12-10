@@ -158,12 +158,12 @@
   --vzp-color-text-on-action: var(--vzp-color-white);
   --vzp-color-text-disabled: var(--vzp-color-neutral-400);
   --vzp-color-text-accent: var(--vzp-color-accent-800);
-  --vzp-color-action-primary: var(--vzp-color-blue-600);
+  --vzp-color-action-primary: var(--vzp-color-blue-500);
   --vzp-color-action-primary-hover: var(--vzp-color-blue-700);
   --vzp-color-action-primary-active: var(--vzp-color-blue-800);
   --vzp-color-action-accent: var(--vzp-color-accent-700);
   --vzp-color-action-accent-hover: var(--vzp-color-accent-800);
-  --vzp-color-link-default: var(--vzp-color-blue-600);
+  --vzp-color-link-default: var(--vzp-color-blue-500);
   --vzp-color-link-hover: var(--vzp-color-neutral-800);
   --vzp-color-link-inverse: var(--vzp-color-blue-50);
   --vzp-color-border-subtle: var(--vzp-color-neutral-100);
@@ -183,7 +183,7 @@
   --vzp-color-feedback-warning-surface: var(--vzp-color-amber-50);
   --vzp-color-feedback-error: var(--vzp-color-error-800);
   --vzp-color-feedback-error-surface: var(--vzp-color-error-50);
-  --vzp-color-feedback-info: var(--vzp-color-blue-600);
+  --vzp-color-feedback-info: var(--vzp-color-blue-500);
   --vzp-color-feedback-info-surface: var(--vzp-color-blue-50);
   --vzp-spacing-component-xs: var(--vzp-space-1);
   --vzp-spacing-component-sm: var(--vzp-space-2);

@@ -1559,7 +1559,7 @@
       },
       "action": {
         "primary": {
-          "$value": "{color.blue.600}",
+          "$value": "{color.blue.500}",
           "$type": "color",
           "$extensions": {
             "de.vzp": {
@@ -1606,7 +1606,7 @@
       },
       "link": {
         "default": {
-          "$value": "{color.blue.600}",
+          "$value": "{color.blue.500}",
           "$type": "color",
           "$extensions": {
             "de.vzp": {
@@ -1802,7 +1802,7 @@
           }
         },
         "info": {
-          "$value": "{color.blue.600}",
+          "$value": "{color.blue.500}",
           "$type": "color",
           "$extensions": {
             "de.vzp": {
